@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#060818">
+<meta name="description" content="COSMOS EXPLORER — интерактивная энциклопедия Вселенной">
+<title>COSMOS EXPLORER</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9' fill='%236a55ff'/%3E%3Cellipse cx='16' cy='16' rx='15' ry='5' fill='none' stroke='%2347c8ff' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#060818;--tx:#eaedff;--mu:#a3abd4;--panel:rgba(22,27,62,.66);--line:rgba(140,155,255,.2);--ac:#8b7bff;--ac2:#47c8ff;--nav:rgba(10,13,35,.92);color-scheme:dark}
+:root[data-theme=light]{--bg:#eef1fb;--tx:#151a38;--mu:#515a84;--panel:rgba(255,255,255,.86);--line:rgba(60,70,160,.18);--ac:#5b46d9;--ac2:#0877b8;--nav:rgba(255,255,255,.95);color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,Roboto,"Segoe UI",sans-serif;min-height:100vh;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(55% 40% at 12% 8%,rgba(94,54,190,.38),transparent 70%),radial-gradient(60% 45% at 95% 55%,rgba(25,92,190,.3),transparent 70%),radial-gradient(50% 35% at 30% 100%,rgba(170,50,150,.2),transparent 70%)}
+[data-theme=light] body::before{opacity:.35}
+#sky{position:fixed;left:0;top:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--ac2);outline-offset:2px}
+h1:focus{outline:0}
+#top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:4px;padding:max(8px,env(safe-area-inset-top)) 12px 8px;background:var(--nav);border-bottom:1px solid var(--line)}
+#top .brand{font-weight:800;letter-spacing:.14em;font-size:13px;margin-right:auto;padding:12px 0;white-space:nowrap}
+#top .ic{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;font-size:20px}
+#toplinks{display:none}
+main{max-width:1040px;margin:0 auto;padding:16px 16px calc(100px + env(safe-area-inset-bottom));animation:in .35s ease both}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(26px,6vw,40px);line-height:1.15;letter-spacing:-.01em}
+h2{font-size:19px;margin:24px 0 12px}
+.panel h2{margin:0 0 8px}
+.head{margin:4px 0 16px}.head p,.muted,.note{color:var(--mu)}
+.note{font-size:13px;margin:8px 0}
+.btn,.chip{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:9px 16px;border-radius:14px;border:1px solid var(--line);background:var(--panel);text-align:center;transition:transform .15s,box-shadow .2s}
+.btn:active,.chip:active,.tile:active{transform:scale(.96)}
+.btn.primary{background:linear-gradient(120deg,#6a4cf0,#2578e0);border-color:transparent;color:#fff;box-shadow:0 6px 28px rgba(105,86,255,.45);font-weight:600}
+.btn.big{min-height:58px;padding:14px 28px;font-size:17px;border-radius:30px}
+[aria-pressed=true].btn,[aria-pressed=true].chip,.chip.on{border-color:var(--ac);background:rgba(125,105,255,.28);box-shadow:0 0 16px rgba(125,105,255,.3)}
+.hero{text-align:center;padding:28px 0 8px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.orb{position:relative;width:96px;height:96px}
+.orb b{position:absolute;inset:24px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#d8f3ff,#5a8dff 35%,#4a28a8 70%,#150b3a);box-shadow:0 0 40px #6a55ff}
+.orb i{position:absolute;inset:4px;border:1px solid rgba(150,190,255,.55);border-radius:50%;transform:rotate(-24deg) scaleY(.38)}
+.orb i::after{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 10px #8cf;top:50%;left:-4px}
+.orb i+i{transform:rotate(38deg) scaleY(.3);opacity:.5}
+.logo{font-size:clamp(40px,13vw,86px);font-weight:200;letter-spacing:.16em;padding-left:.16em;line-height:1}
+.logo span{display:block;font-size:.36em;font-weight:800;letter-spacing:.62em;padding-left:.2em;margin-top:.4em;background:linear-gradient(90deg,var(--ac2),var(--ac),#e27bd8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:430px;color:var(--mu)}
+.search{position:relative;width:100%;max-width:560px;display:flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:5px 5px 5px 14px;text-align:left}
+.search input{flex:1;min-width:0;background:none;border:0;min-height:44px;outline:0}
+.search:focus-within{border-color:var(--ac)}
+.search>button{min-height:44px;padding:0 14px;border-radius:13px;background:rgba(125,105,255,.28)}
+.sugg{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:15;background:var(--nav);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.sugg a,.sugg p{display:block;padding:10px 16px;border-bottom:1px solid var(--line)}
+.sugg small,.row small{display:block;color:var(--mu);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;max-width:560px}
+.stats a{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 6px}
+.stats b{display:block;font-size:30px;font-weight:300;font-variant-numeric:tabular-nums}.stats span{font-size:12px;color:var(--mu)}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}
+.tile{display:block;text-align:left;padding:16px;border-radius:18px;background:var(--panel);border:1px solid var(--line);transition:transform .15s}
+.tile i{font-style:normal;font-size:26px;display:block}.tile b{display:block;line-height:1.25;margin-top:6px}.tile small{color:var(--mu)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grid.one{grid-template-columns:minmax(0,460px)}
+.card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.card>a{display:block;height:100%}
+@media(hover:hover){.card:hover{transform:translateY(-4px);box-shadow:0 10px 34px rgba(110,90,255,.32)}}
+.pic{aspect-ratio:8/5;background:#070a1c;overflow:hidden}.pic img{display:block;width:100%;height:100%;object-fit:cover;animation:in .4s}
+.pic.big{border-radius:20px;border:1px solid var(--line);aspect-ratio:18/11}
+.body{padding:10px 12px 14px}.body small{color:var(--mu);font-size:12px;line-height:1.3;display:block}.body h3{font-size:16px;line-height:1.3;margin-top:4px;overflow-wrap:anywhere}.body p{font-size:13px;color:var(--mu);margin-top:6px}
+.fav{position:absolute;top:6px;right:6px;width:44px;height:44px;border-radius:50%;background:rgba(5,8,25,.65);color:#fff;font-size:21px}.fav.on{color:#ffd45c}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:3px 0 8px;scrollbar-width:none}.chips .chip{flex:none}.chips.wrap{flex-wrap:wrap}
+.stage{position:relative;height:min(62vh,520px);min-height:300px;border-radius:22px;border:1px solid var(--line);overflow:hidden;background:radial-gradient(circle at 50% 45%,#121a45,#03040f 75%)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.stage .ov{pointer-events:none}
+.map{height:min(66vh,640px)}
+.date{position:absolute;left:12px;top:10px;color:#cdd5ff;font-size:13px;pointer-events:none}
+.zoom{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px}.zoom .btn,.pick .btn{background:rgba(20,26,62,.9);color:#fff;width:46px;padding:0}
+.pick{position:absolute;left:8px;right:8px;bottom:32px;display:flex;align-items:center;gap:8px;padding:10px;border-radius:16px;background:rgba(10,14,40,.94);color:#fff;border:1px solid rgba(140,155,255,.35)}
+.pick div{flex:1;min-width:0;line-height:1.3}.pick small{display:block;font-size:12px;color:#b8c0ea}.pick .btn.primary{width:auto;padding:0 14px;background:linear-gradient(120deg,#6a4cf0,#2578e0)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border:1px solid var(--line);border-radius:16px;margin-bottom:10px;background:var(--panel)}
+.seg button{min-height:46px;border-radius:12px;font-size:14px;line-height:1.25}.seg [aria-pressed=true]{background:linear-gradient(120deg,#6a4cf0,#2578e0);color:#fff}
+.controls,.actions,.pager{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.pager{justify-content:space-between;margin-top:22px}.pager .btn{flex:1 1 40%}
+select,input[type=number]{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--panel);padding:8px 10px}
+option{background:var(--bg);color:var(--tx)}
+.speed{display:flex;align-items:center;gap:8px;font-size:14px}.speed select{width:auto}
+.field{display:block;margin:12px 0;font-size:14px;color:var(--mu)}.field select,.field input{display:block;margin-top:4px;color:var(--tx)}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.filters label{min-width:0;font-size:13px;color:var(--mu)}.filters select{color:var(--tx)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:14px}
+.panel ul{padding-left:20px}.panel li{margin:6px 0}
+.params{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:14px}
+.params div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:11px 14px}.params dt{font-size:12px;color:var(--mu)}.params dd{font-weight:600;overflow-wrap:anywhere}
+.crumbs a{display:inline-block;padding:8px 0;min-height:42px;color:var(--ac2)}
+.list{display:flex;flex-direction:column;gap:8px}.list .panel{margin:0}
+.row{display:block;width:100%;text-align:left;min-height:54px;padding:13px 16px;border-radius:15px;background:var(--panel);border:1px solid var(--line)}
+.sw{display:flex;justify-content:space-between;align-items:center;gap:12px}.sw span{flex:none;width:46px;height:26px;border-radius:20px;background:rgba(128,135,170,.45);position:relative}.sw span::after{content:"";position:absolute;width:20px;height:20px;border-radius:50%;background:#fff;left:3px;top:3px;transition:.2s}.sw[aria-pressed=true] span{background:var(--ac)}.sw[aria-pressed=true] span::after{left:23px}
+summary{cursor:pointer;font-weight:600;min-height:28px}details p{margin-top:8px;color:var(--mu)}
+.time{list-style:none;border-left:2px solid var(--ac);padding-left:16px}.time li{list-style:none}.time b{display:block;font-size:13px;color:var(--ac2)}
+.sizes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;align-items:end;text-align:center}.sizes a{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}.sizes canvas{height:auto;aspect-ratio:1}
+.cmprow{margin-top:18px}.cmprow h3{font-size:14px;color:var(--mu);margin-bottom:4px}.cmprow div{display:grid;grid-template-columns:90px 1fr;gap:2px 10px;margin:6px 0}.cmprow i{grid-column:1/-1;height:7px;border-radius:5px;background:linear-gradient(90deg,var(--ac),var(--ac2))}
+.kv{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin:10px 0}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);background:var(--nav);border-top:1px solid var(--line);padding:4px 4px max(4px,env(safe-area-inset-bottom))}
+#nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:56px;font-size:11px;color:var(--mu);border-radius:14px}#nav i{font-style:normal;font-size:21px;line-height:1.25}#nav a.on{color:var(--tx);background:rgba(125,105,255,.22)}
+#toast{position:fixed;left:50%;bottom:calc(82px + env(safe-area-inset-bottom));transform:translate(-50%,20px);width:max-content;max-width:calc(100% - 32px);padding:11px 18px;border-radius:14px;background:#252b66;color:#fff;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:40}#toast.on{opacity:1;transform:translate(-50%,0)}
+.orb i{animation:glow 4s ease-in-out infinite alternate}@keyframes glow{to{border-color:rgba(220,160,255,.9)}}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.grid.one{grid-template-columns:minmax(0,460px)}.tiles{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:900px){#nav{display:none}#toplinks{display:flex;gap:4px;margin-right:12px}#toplinks a{padding:10px 14px;border-radius:12px;font-size:14px}#toplinks a.on{background:rgba(125,105,255,.25)}main{padding-bottom:50px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.grid.one{grid-template-columns:minmax(0,460px)}#toast{bottom:24px}}
+@media(max-width:360px){.grid{grid-template-columns:1fr}#top .brand{font-size:11px;letter-spacing:.08em}}
+.eco .card,.eco .btn.primary,.eco .orb b{box-shadow:none}
+.still *,.still *::before,.still *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media(prefers-reduced-motion:reduce){main,.orb i{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<header id="top"><a class="brand" href="#/home">COSMOS EXPLORER</a><nav id="toplinks"><a href="#/home" data-n="home">Главная</a><a href="#/map" data-n="map">Карта</a><a href="#/catalog" data-n="catalog">Каталог</a><a href="#/earth" data-n="earth">Земля</a><a href="#/more" data-n="more">Ещё</a></nav><a class="ic" href="#/search/" aria-label="Поиск">⌕</a><button class="ic" data-act="random" aria-label="Случайный объект">🎲</button><button class="ic" id="btnTheme" data-act="theme" aria-label="Сменить тему">☀</button><button class="ic" data-act="full" aria-label="Полный экран">⛶</button></header>
+<main id="view"></main>
+<noscript><p style="padding:24px">Для работы сайта включите JavaScript.</p></noscript>
+<nav id="nav" aria-label="Основная навигация"><a href="#/home" data-n="home"><i aria-hidden="true">✦</i>Главная</a><a href="#/map" data-n="map"><i aria-hidden="true">☉</i>Карта</a><a href="#/catalog" data-n="catalog"><i aria-hidden="true">▦</i>Каталог</a><a href="#/earth" data-n="earth"><i aria-hidden="true">🌍</i>Земля</a><a href="#/more" data-n="more"><i aria-hidden="true">☰</i>Ещё</a></nav>
+<div id="toast" role="status"></div>
+<script>
+'use strict';
+const STATUS_DATE='4 декабря 2026 г.';
+const CATS={planet:['Планеты','🪐'],dwarf:['Карликовые планеты','●'],moon:['Спутники','🌙'],star:['Звёзды','✦'],galaxy:['Галактики','🌀'],nebula:['Туманности','☁'],blackhole:['Чёрные дыры','◉'],constellation:['Созвездия','✧'],craft:['Космические аппараты','🛰']};
+const O=[];
+function add(id,cat,name,en,type,desc,size,mass,dist,temp,facts,viz,extra){O.push(Object.assign({id,cat,name,en,type,desc,size,mass,dist,temp,facts,viz},extra||{}))}
+/* Планеты: d км, m кг, au, T °C, period сут, rot ч, g м/с², tilt°, L0 средняя долгота J2000 */
+add('mercury','planet','Меркурий','Mercury','Планета земной группы','Самая маленькая и ближайшая к Солнцу планета. Плотной атмосферы нет, поверхность покрыта кратерами.','Диаметр 4 879 км','3,30 × 10²³ кг','57,9 млн км от Солнца (0,39 а. е.)','В среднем около +167 °C; от −180 до +430 °C',['Год длится 88 земных суток.','Солнечные сутки (от полудня до полудня) — около 176 земных суток, два меркурианских года.','В постоянно затенённых полярных кратерах обнаружен водяной лёд.'],{k:'rocky',c:['#4d4743','#9a9089','#c9c0b6'],crater:1},{d:4879,m:3.30e23,au:.387,T:167,period:87.97,rot:1407.6,g:3.7,tilt:.03,moons:0,L0:252.25});
+add('venus','planet','Венера','Venus','Планета земной группы','Близкая по размеру к Земле планета с очень плотной атмосферой из углекислого газа и облаками из серной кислоты.','Диаметр 12 104 км','4,87 × 10²⁴ кг','108,2 млн км от Солнца (0,72 а. е.)','Около +464 °C у поверхности',['Самая горячая планета Солнечной системы из-за мощного парникового эффекта.','Вращается в обратную сторону; один оборот — около 243 земных суток.','Давление у поверхности примерно в 90 раз выше земного.'],{k:'cloud',c:['#b98a45','#e3c083','#f6e4b8'],atmo:'#f0c978'},{d:12104,m:4.87e24,au:.723,T:464,period:224.7,rot:-5832.5,g:8.9,tilt:177.4,moons:0,L0:181.98});
+add('earth','planet','Земля','Earth','Планета земной группы','Наш дом — единственное известное место, где существует жизнь. Около 71 % поверхности покрыто водой.','Экваториальный диаметр 12 756 км','5,97 × 10²⁴ кг','149,6 млн км от Солнца (1 а. е.)','В среднем около +15 °C',['Атмосфера: примерно 78 % азота и 21 % кислорода.','Наклон оси около 23,4° вызывает смену времён года.','Свет Солнца доходит до Земли примерно за 8 минут 20 секунд.'],{k:'earth',atmo:'#5aa9ff'},{d:12756,m:5.97e24,au:1,T:15,period:365.25,rot:23.93,g:9.8,tilt:23.4,moons:1,L0:100.46});
+add('mars','planet','Марс','Mars','Планета земной группы','Холодная пустынная планета красноватого цвета из-за оксидов железа. Есть следы древних рек и озёр.','Диаметр 6 792 км','6,42 × 10²³ кг','227,9 млн км от Солнца (1,52 а. е.)','В среднем около −65 °C',['Олимп — крупнейший известный вулкан Солнечной системы, высотой около 22 км.','Долины Маринера тянутся примерно на 4 000 км.','У Марса два маленьких спутника: Фобос и Деймос.'],{k:'mars',c:['#6e2f1c','#b9572f','#d99466'],atmo:'#d98a66',crater:.4},{d:6792,m:6.42e23,au:1.524,T:-65,period:687,rot:24.62,g:3.7,tilt:25.2,moons:2,L0:355.45});
+add('jupiter','planet','Юпитер','Jupiter','Газовый гигант','Крупнейшая планета Солнечной системы, состоящая в основном из водорода и гелия.','Экваториальный диаметр 142 984 км','1,898 × 10²⁷ кг','778,6 млн км от Солнца (5,20 а. е.)','Около −110 °C (на уровне давления 1 бар)',['Большое красное пятно — гигантский антициклон, наблюдаемый уже более 150 лет.','Сутки длятся меньше 10 часов.','Масса Юпитера более чем вдвое превышает массу всех остальных планет вместе.','Известно 115 спутников (по данным NASA на апрель 2026 г.).'],{k:'gas',c:['#8a5d41','#d2a679','#efe0c6','#b07a55'],spot:1,atmo:'#e8c39e'},{d:142984,m:1.898e27,au:5.204,T:-110,period:4332.6,rot:9.93,g:23.1,tilt:3.1,moons:115,L0:34.40});
+add('saturn','planet','Сатурн','Saturn','Газовый гигант','Газовый гигант со знаменитой системой колец, состоящих преимущественно из частиц водяного льда.','Экваториальный диаметр 120 536 км','5,68 × 10²⁶ кг','1,43 млрд км от Солнца (9,58 а. е.)','Около −140 °C (на уровне давления 1 бар)',['Средняя плотность Сатурна меньше плотности воды.','Основные кольца очень тонкие по сравнению с шириной — местами порядка 10 м.','Известно 293 спутника (по данным NASA на 2026 г.).'],{k:'gas',c:['#a88b5c','#d9c08c','#efe3bd','#c4a56f'],atmo:'#ecd9a6',rings:1},{d:120536,m:5.68e26,au:9.58,T:-140,period:10759,rot:10.66,g:9.0,tilt:26.7,moons:293,L0:49.94});
+add('uranus','planet','Уран','Uranus','Ледяной гигант','Ледяной гигант, ось вращения которого наклонена почти на 98° — планета как бы катится по орбите на боку.','Экваториальный диаметр 51 118 км','8,68 × 10²⁵ кг','2,87 млрд км от Солнца (19,2 а. е.)','Около −195 °C (на уровне давления 1 бар)',['Открыт Уильямом Гершелем в 1781 году.','Год длится около 84 земных лет.','Имеет слабые тёмные кольца; известно 29 спутников (NASA, 2026).'],{k:'gas',c:['#76bcc4','#9bd9dd','#b9e8e8','#8accd2'],soft:1,atmo:'#a8eef2',rings:2},{d:51118,m:8.68e25,au:19.2,T:-195,period:30687,rot:-17.24,g:8.7,tilt:97.8,moons:29,L0:313.23});
+add('neptune','planet','Нептун','Neptune','Ледяной гигант','Самая дальняя планета от Солнца: холодный ледяной гигант с очень быстрыми ветрами.','Экваториальный диаметр 49 528 км','1,02 × 10²⁶ кг','4,50 млрд км от Солнца (30,1 а. е.)','Около −200 °C (на уровне давления 1 бар)',['Положение Нептуна было предсказано расчётами; найден в 1846 году.','Ветры достигают скоростей около 2 000 км/ч.','Единственный аппарат, посетивший Нептун, — Voyager 2 (1989).'],{k:'gas',c:['#2747a8','#3f6fd1','#6c98e6','#3158bd'],soft:1,spot:2,atmo:'#6f9dff'},{d:49528,m:1.02e26,au:30.07,T:-200,period:60190,rot:16.11,g:11.0,tilt:28.3,moons:16,L0:304.88});
+/* Карликовые */
+add('pluto','dwarf','Плутон','Pluto','Карликовая планета, пояс Койпера','Ледяной мир с горами из водяного льда и равнинами из замёрзшего азота. С 2006 года относится к карликовым планетам.','Диаметр около 2 377 км','1,30 × 10²² кг','В среднем 39,5 а. е. от Солнца','Около −230 °C',['Имеет пять известных спутников, крупнейший — Харон.','New Horizons пролетел мимо Плутона 14 июля 2015 года.'],{k:'rocky',c:['#6b5140','#c3a58a','#f0e2d0'],crater:.5},{d:2377,m:1.30e22,au:39.48,T:-230,period:90560,rot:-153.3,g:.62,tilt:119.5,moons:5});
+add('ceres','dwarf','Церера','Ceres','Карликовая планета, пояс астероидов','Крупнейший объект главного пояса астероидов.','Диаметр около 940 км','9,4 × 10²⁰ кг','В среднем 2,77 а. е. от Солнца','Примерно −105 °C и ниже',['Открыта Джузеппе Пиацци 1 января 1801 года.','Яркие пятна в кратере Оккатор — отложения солей.'],{k:'rocky',c:['#494744','#807c76','#aaa59d'],crater:1},{d:940,m:9.4e20,au:2.77,T:-105,period:1682,rot:9.07,g:.28,tilt:4,moons:0});
+add('eris','dwarf','Эрида','Eris','Карликовая планета, рассеянный диск','Далёкая карликовая планета, по размеру близкая к Плутону, но массивнее его.','Диаметр около 2 326 км','1,66 × 10²² кг','В среднем около 68 а. е. от Солнца','Около −230 °C и ниже (оценка)',['Её открытие подтолкнуло астрономов в 2006 году уточнить определение планеты.','Известен один спутник — Дисномия.'],{k:'rocky',c:['#9a9894','#d7d5d1','#f4f3f0'],crater:.3},{d:2326,m:1.66e22,au:67.8,T:-230,period:204000,g:.82,moons:1});
+add('haumea','dwarf','Хаумеа','Haumea','Карликовая планета, пояс Койпера','Быстро вращающееся вытянутое тело; на модели показано упрощённо в виде шара.','Эквивалентный диаметр порядка 1 600 км (форма сильно вытянута)','Около 4,0 × 10²¹ кг','В среднем около 43 а. е. от Солнца','Около −240 °C (оценка)',['Оборот вокруг оси — около 4 часов.','Имеет два спутника и кольцо, обнаруженное в 2017 году.'],{k:'rocky',c:['#aab0b6','#dfe4e8','#fff'],crater:.2},{d:1600,m:4.0e21,au:43.1,T:-240,period:103000,rot:3.9,moons:2});
+add('makemake','dwarf','Макемаке','Makemake','Карликовая планета, пояс Койпера','Холодный красноватый объект с метановым льдом на поверхности.','Диаметр около 1 430 км','Около 3 × 10²¹ кг (оценка)','В среднем около 45,5 а. е. от Солнца','Около −240 °C (оценка)',['Открыта в 2005 году.','Известен один небольшой тёмный спутник.'],{k:'rocky',c:['#7a4a33','#bb8466','#e0bba0'],crater:.2},{d:1430,m:3e21,au:45.5,T:-240,period:112000,moons:1});
+/* Спутники */
+function mo(id,name,en,parent,d,m,dist,temp,desc,facts,c,extra){add(id,'moon',name,en,'Спутник: '+parent,desc,'Диаметр '+d,m,dist,temp,facts,Object.assign({k:'rocky',c,crater:.7},extra||{}))}
+mo('moon','Луна','Moon','Земля','3 475 км','7,35 × 10²² кг','384 400 км от Земли (в среднем)','Примерно от −170 до +120 °C','Единственный естественный спутник Земли.',['Всегда повёрнута к Земле одной стороной.','Первые люди высадились на Луну в 1969 году.','Удаляется от Земли примерно на 3,8 см в год.'],['#55555a','#9d9da0','#d6d5d2']);
+mo('phobos','Фобос','Phobos','Марс','около 22 км (неправильная форма)','1,07 × 10¹⁶ кг','9 376 км от центра Марса','Около −110…−5 °C','Крупнейший из двух спутников Марса.',['Обращается быстрее, чем Марс вращается вокруг оси.','Постепенно приближается к Марсу.'],['#3f3833','#6f655c','#968a7e']);
+mo('deimos','Деймос','Deimos','Марс','около 12 км (неправильная форма)','1,5 × 10¹⁵ кг','23 460 км от центра Марса','Около −40 °C днём (оценка)','Малый внешний спутник Марса.',['Открыт Асафом Холлом в 1877 году.'],['#55493e','#8a7a69','#b1a08c']);
+mo('io','Ио','Io','Юпитер','3 643 км','8,93 × 10²² кг','421 800 км от Юпитера','Поверхность в среднем около −140 °C; лава — более 1 000 °C','Самое вулканически активное тело Солнечной системы.',['Недра разогреваются приливными силами Юпитера.'],['#8d6b1f','#e2c64d','#f5eca0'],{crater:.2});
+mo('europa','Европа','Europa','Юпитер','3 122 км','4,80 × 10²² кг','671 100 км от Юпитера','Примерно −160 °C и ниже','Ледяной спутник, под корой которого, вероятно, есть океан.',['Аппарат Europa Clipper запущен в 2024 году для изучения Европы.'],['#8f7a66','#d8d2c4','#f7f5ee'],{crater:.15});
+mo('ganymede','Ганимед','Ganymede','Юпитер','5 268 км','1,48 × 10²³ кг','1 070 400 км от Юпитера','Примерно от −180 до −110 °C','Крупнейший спутник в Солнечной системе — больше Меркурия по диаметру.',['Единственный спутник с собственным магнитным полем.'],['#4e463e','#8f867a','#c8c0b2']);
+mo('callisto','Каллисто','Callisto','Юпитер','4 821 км','1,08 × 10²³ кг','1 882 700 км от Юпитера','Около −140 °C','Один из самых кратерированных объектов Солнечной системы.',['Входит в четвёрку галилеевых спутников, открытых в 1610 году.'],['#2e2a26','#5e554b','#a59a8a'],{crater:1});
+mo('titan','Титан','Titan','Сатурн','5 150 км','1,35 × 10²³ кг','1 221 900 км от Сатурна','Около −179 °C','Крупнейший спутник Сатурна с плотной азотной атмосферой.',['На поверхности есть озёра и реки из жидких метана и этана.','Зонд Huygens сел на Титан в 2005 году.'],['#9a6a22','#d29a45','#e8bd72'],{k:'cloud',atmo:'#e8a64a'});
+mo('enceladus','Энцелад','Enceladus','Сатурн','504 км','1,08 × 10²⁰ кг','238 000 км от Сатурна','Около −200 °C','Небольшой яркий ледяной спутник с подповерхностным океаном.',['Из трещин у южного полюса бьют гейзеры водяного пара и льда.'],['#a9bcc6','#e6eef2','#fff'],{crater:.3});
+mo('titania','Титания','Titania','Уран','около 1 577 км','3,5 × 10²¹ кг','436 000 км от Урана','Около −200 °C','Крупнейший спутник Урана.',['Открыта Уильямом Гершелем в 1787 году.'],['#55504b','#948d85','#c5beb5']);
+mo('oberon','Оберон','Oberon','Уран','около 1 523 км','3,1 × 10²¹ кг','583 500 км от Урана','Около −200 °C','Внешний из пяти крупных спутников Урана.',['Открыт в 1787 году вместе с Титанией.'],['#47403b','#82776e','#b3a79b'],{crater:1});
+mo('triton','Тритон','Triton','Нептун','2 707 км','2,14 × 10²² кг','354 800 км от Нептуна','Около −235 °C','Крупнейший спутник Нептуна, вероятно захваченный объект пояса Койпера.',['Обращается в сторону, противоположную вращению Нептуна.','Voyager 2 увидел на нём действующие гейзероподобные выбросы.'],['#8f7771','#cdb9b1','#ece3dc'],{crater:.25});
+mo('charon','Харон','Charon','Плутон','1 212 км','1,59 × 10²¹ кг','19 600 км от Плутона','Около −220 °C','Крупнейший спутник Плутона.',['Плутон и Харон обращаются вокруг общего центра масс, лежащего вне Плутона.'],['#4b4744','#8b847e','#bcb4ac']);
+/* Звёзды */
+function st(id,name,en,type,desc,size,mass,dist,temp,facts,color,r){add(id,'star',name,en,type,desc,size,mass,dist,temp,facts,{k:'star',c:color,r:r||1})}
+st('sun','Солнце','Sun','Жёлтый карлик (G2V)','Звезда в центре Солнечной системы. На неё приходится около 99,8 % массы всей системы.','Диаметр около 1 392 700 км','1,99 × 10³⁰ кг','149,6 млн км от Земли (1 а. е.)','Поверхность около 5 500 °C; ядро около 15 млн °C',['Энергию даёт термоядерный синтез гелия из водорода.','Возраст — около 4,6 млрд лет.','Свет идёт до Земли примерно 8 минут 20 секунд.'],'#ffb52e',1);
+st('sirius','Сириус','Sirius','Двойная система: звезда A1V и белый карлик','Самая яркая звезда ночного неба, расположена в созвездии Большого Пса.','Сириус A: около 1,7 радиуса Солнца','Сириус A: около 2,1 массы Солнца','8,6 светового года','Сириус A: около 9 900 K',['Спутник Сириус B — белый карлик размером примерно с Землю.','Видимая звёздная величина около −1,46.'],'#bcd4ff',1);
+st('betelgeuse','Бетельгейзе','Betelgeuse','Красный сверхгигант','Огромная пульсирующая звезда в плече Ориона. Её размеры и расстояние известны с большой погрешностью.','Порядка 700–1 000 радиусов Солнца (оценки различаются)','Примерно 14–20 масс Солнца (оценка)','Около 550–700 световых лет (оценки различаются)','Около 3 600 K',['В конце жизни вспыхнет сверхновой — по астрономическим меркам скоро, вероятно в пределах ~100 тыс. лет.','В 2019–2020 годах заметно потускнела из-за облака пыли.'],'#ff6a3d',1.3);
+st('polaris','Полярная звезда','Polaris','Жёлтый сверхгигант, цефеида (кратная система)','Яркая звезда рядом с северным полюсом мира в созвездии Малой Медведицы.','Главный компонент: около 40–50 радиусов Солнца','Главный компонент: около 5 масс Солнца (оценка)','Примерно 430–450 световых лет (есть и меньшие оценки)','Около 6 000 K',['Почти не смещается на небе в течение суток, поэтому указывает на север.','Это не самая яркая звезда неба.'],'#fff0b8',1.1);
+st('vega','Вега','Vega','Звезда главной последовательности (A0V)','Яркая бело-голубая звезда в созвездии Лиры, вершина Летнего треугольника.','Около 2,4–2,8 радиуса Солнца (сплюснута вращением)','Около 2,1 массы Солнца','25 световых лет','Около 9 600 K (различается от полюса к экватору)',['Очень быстро вращается.','Вокруг неё есть пылевой диск.'],'#cfe0ff',1);
+st('proxima','Проксима Центавра','Proxima Centauri','Красный карлик (M5.5V)','Ближайшая к Солнцу известная звезда. Невооружённым глазом не видна.','Около 0,15 радиуса Солнца','Около 0,12 массы Солнца','4,24 светового года','Около 3 000 K',['Имеет подтверждённую планету Proxima b в зоне, где возможна жидкая вода (обитаемость неизвестна).','Часто производит мощные вспышки.'],'#ff7d52',.7);
+st('alphacen','Альфа Центавра A','Alpha Centauri A','Жёлтая звезда (G2V)','Крупнейший компонент ближайшей к нам звёздной системы.','Около 1,2 радиуса Солнца','Около 1,1 массы Солнца','4,37 светового года','Около 5 800 K',['Образует тесную пару с Альфой Центавра B, период около 80 лет.'],'#ffe08a',1);
+st('rigel','Ригель','Rigel','Голубой сверхгигант','Ярчайшая обычно звезда созвездия Ориона.','Порядка 70–80 радиусов Солнца','Около 20 масс Солнца (оценка)','Около 860 световых лет','Около 12 000 K',['Светит в десятки тысяч раз ярче Солнца.'],'#a9c6ff',1.2);
+/* Галактики */
+function ga(id,name,en,type,desc,size,mass,dist,facts,viz){add(id,'galaxy',name,en,type,desc,size,mass,dist,'Единого значения нет: газ и звёзды имеют очень разные температуры',facts,Object.assign({k:'galaxy'},viz))}
+ga('milkyway','Млечный Путь','Milky Way','Спиральная галактика с перемычкой','Наша Галактика. Солнце находится в диске, вдали от центра.','Звёздный диск порядка 100 000 световых лет','Порядка 10¹² масс Солнца вместе с тёмной материей (оценка)','Мы внутри; до центра около 26 000 световых лет',['Содержит от 100 до 400 миллиардов звёзд (оценка).','В центре — сверхмассивная чёрная дыра Стрелец A*.','Солнце делает оборот вокруг центра примерно за 230 млн лет.'],{arms:4,tilt:.55,c:'#9fb4ff'});
+ga('andromeda','Андромеда (M31)','Andromeda Galaxy','Спиральная галактика','Ближайшая крупная соседка Млечного Пути, видимая невооружённым глазом в тёмном небе.','Порядка 200 000 световых лет (зависит от способа измерения)','Порядка 10¹² масс Солнца (оценка)','Около 2,5 млн световых лет',['Приближается к Млечному Пути; будущее столкновение возможно, но по новым расчётам не гарантировано.','Содержит, вероятно, около триллиона звёзд.'],{arms:2,tilt:.35,c:'#c9bfff'});
+ga('triangulum','Галактика Треугольника (M33)','Triangulum Galaxy','Спиральная галактика','Третья по размеру крупная галактика Местной группы.','Около 60 000 световых лет','Порядка 5 × 10¹⁰ масс Солнца и более (оценки различаются)','Около 2,7–3 млн световых лет',['В ней есть крупная область звездообразования NGC 604.'],{arms:3,tilt:.7,c:'#8fd0ff'});
+ga('lmc','Большое Магелланово Облако','Large Magellanic Cloud','Галактика-спутник Млечного Пути','Неправильная карликовая галактика, хорошо видимая в Южном полушарии.','Порядка 30 000 световых лет','Порядка 10¹⁰–10¹¹ масс Солнца (оценка)','Около 163 000 световых лет',['Здесь в 1987 году вспыхнула сверхновая SN 1987A.'],{arms:1,tilt:.7,c:'#bfe3ff'});
+ga('sombrero','Галактика Сомбреро (M104)','Sombrero Galaxy','Галактика с крупным балджем и пылевым кольцом','Известна яркой центральной частью и тёмной пылевой полосой.','Порядка 50 000 световых лет и более','Порядка 10¹¹–10¹² масс Солнца (оценки различаются)','Около 30 млн световых лет',['Видна почти с ребра.'],{arms:2,tilt:.16,c:'#ffe2b0',dust:1});
+/* Туманности */
+function ne(id,name,en,type,desc,size,mass,dist,temp,facts,viz){add(id,'nebula',name,en,type,desc,size,mass,dist,temp,facts,Object.assign({k:'nebula'},viz))}
+ne('orion','Туманность Ориона (M42)','Orion Nebula','Эмиссионная туманность, область звездообразования','Ближайшая к нам крупная область рождения массивных звёзд, видна под поясом Ориона.','Около 24 световых лет','Порядка 2 000 масс Солнца (оценка)','Около 1 340 световых лет','Ионизованный газ — около 10 000 K',['Газ светится под действием излучения звёзд Трапеции.','В ней найдены протопланетные диски.'],{c:['#ff5f9e','#7b5cff','#4fd6ff']});
+ne('pillars','Столпы Творения','Pillars of Creation','Газопылевые структуры в туманности Орёл (M16)','Колонны холодного газа и пыли, прославленные снимком телескопа Hubble 1995 года.','Самый большой столп — порядка 4–5 световых лет','Точное значение неизвестно','Около 5 700–7 000 световых лет (оценки различаются)','Холодные плотные части — десятки кельвинов; освещённые края значительно горячее',['Внутри колонн формируются новые звёзды.','В 2022 году James Webb получил их детальное инфракрасное изображение.','Мы видим их такими, какими они были тысячи лет назад.'],{c:['#2fa6a0','#d39a4a','#4b2a1a'],pillars:1});
+ne('crab','Крабовидная туманность (M1)','Crab Nebula','Остаток сверхновой','Расширяющиеся остатки взрыва звезды, замеченного в 1054 году.','Около 11 световых лет','Несколько масс Солнца в волокнах (оценка)','Около 6 500 световых лет','Волокна — порядка 10 000 K; есть и гораздо более горячие компоненты',['В центре — пульсар, делающий около 30 оборотов в секунду.'],{c:['#ff9a4d','#4fb7ff','#c53d6b']});
+ne('ring','Туманность Кольцо (M57)','Ring Nebula','Планетарная туманность','Оболочка, сброшенная умирающей звездой в созвездии Лиры.','Яркое кольцо — порядка 1 светового года','Менее массы Солнца (оценка)','Примерно 2 000–2 500 световых лет','Центральная звезда — более 100 000 K',['Название «планетарная» историческое: с планетами она не связана.'],{c:['#ff6b5b','#5ee0b0','#3a6cff'],ring:1});
+/* Чёрные дыры */
+function bh(id,name,en,type,desc,size,mass,dist,facts){add(id,'blackhole',name,en,type,desc,size,mass,dist,'Температура самого горизонта не измерена; окружающий газ может нагреваться до миллионов градусов и выше',facts,{k:'bh'})}
+bh('sgra','Стрелец A*','Sagittarius A*','Сверхмассивная чёрная дыра','Чёрная дыра в центре Млечного Пути.','Диаметр горизонта порядка 25 млн км (расчёт)','Около 4 млн масс Солнца','Около 26 000 световых лет',['Первое изображение её «тени» опубликовано в 2022 году коллаборацией Event Horizon Telescope.']);
+bh('m87','M87*','M87 black hole','Сверхмассивная чёрная дыра','Чёрная дыра в центре галактики M87 — первая, чьё изображение было получено.','Диаметр горизонта порядка 38 млрд км (оценка)','Около 6,5 млрд масс Солнца','Около 55 млн световых лет',['Изображение опубликовано 10 апреля 2019 года.','Из окрестностей выбрасывается релятивистская струя.']);
+bh('cygx1','Лебедь X-1','Cygnus X-1','Чёрная дыра звёздной массы в двойной системе','Один из первых надёжных кандидатов в чёрные дыры.','Диаметр горизонта порядка сотни километров (зависит от вращения)','Около 21 массы Солнца','Около 7 000 световых лет',['Перетягивает вещество звезды-сверхгиганта, из-за чего ярко светит в рентгене.']);
+bh('gaiabh1','Gaia BH1','Gaia BH1','Спящая чёрная дыра звёздной массы','Обнаружена по движению звезды-компаньона по данным миссии Gaia.','Диаметр горизонта около 57 км для невращающейся дыры (расчёт)','Около 9–10 масс Солнца','Около 1 560 световых лет',['Почти не поглощает вещество и не излучает в рентгене.']);
+/* Созвездия: звёзды [прямое восхождение ч, склонение °], линии */
+function co(id,name,en,area,bright,desc,facts,stars,lines){add(id,'constellation',name,en,'Созвездие (область неба)',desc,'Площадь на небе: '+area+' кв. градусов','Не применимо: звёзды созвездия физически не образуют единое тело','Звёзды находятся на разных расстояниях. Ярчайшая: '+bright,'Не применимо: у каждой звезды своя температура',facts,{k:'const',stars,lines})}
+co('c-orion','Орион','Orion','594','Ригель (около 860 св. лет)','Одно из самых заметных созвездий, видно из обоих полушарий.',['Три звезды образуют «пояс Ориона».'],[[5.92,7.4],[5.42,6.35],[5.68,-1.94],[5.60,-1.2],[5.53,-.3],[5.80,-9.67],[5.24,-8.2],[5.59,9.93]],[[0,2],[1,4],[2,3],[3,4],[2,5],[4,6],[0,7],[1,7],[0,1]]);
+co('c-uma','Большая Медведица','Ursa Major','1280','Алиот (около 80 св. лет)','Крупное северное созвездие; семь ярких звёзд образуют Большой Ковш.',['Две крайние звёзды ковша указывают на Полярную.'],[[11.06,61.75],[11.03,56.38],[11.90,53.69],[12.26,57.03],[12.90,55.96],[13.40,54.93],[13.79,49.31]],[[0,1],[1,2],[2,3],[3,0],[3,4],[4,5],[5,6]]);
+co('c-umi','Малая Медведица','Ursa Minor','256','Полярная звезда (около 430 св. лет)','Созвездие у северного полюса мира.',['Полярная звезда — конец «ручки» Малого Ковша.'],[[2.53,89.26],[17.54,86.59],[16.77,82.04],[15.73,77.79],[14.85,74.16],[15.35,71.83],[16.29,75.76]],[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3]]);
+co('c-cas','Кассиопея','Cassiopeia','598','Шедар или γ Кассиопеи (переменная)','Узнаётся по фигуре в виде буквы W.',['В средних северных широтах не заходит за горизонт.'],[[.15,59.15],[.68,56.54],[.95,60.72],[1.43,60.24],[1.91,63.67]],[[0,1],[1,2],[2,3],[3,4]]);
+co('c-cyg','Лебедь','Cygnus','804','Денеб (расстояние известно неточно, порядка 1 400–2 600 св. лет)','Созвездие в полосе Млечного Пути, называемое также Северным Крестом.',['Денеб — вершина Летнего треугольника.'],[[20.69,45.28],[20.37,40.26],[19.51,27.96],[19.75,45.13],[20.77,33.97]],[[0,1],[1,2],[3,1],[1,4]]);
+co('c-lyr','Лира','Lyra','286','Вега (25 св. лет)','Небольшое созвездие с очень яркой звездой Вегой.',['Здесь находится туманность Кольцо.'],[[18.62,38.78],[18.75,37.6],[18.91,36.9],[18.98,32.69],[18.83,33.36]],[[0,1],[1,2],[2,3],[3,4],[4,1]]);
+co('c-cru','Южный Крест','Crux','68','Акрукс (около 320 св. лет)','Самое маленькое по площади из 88 созвездий.',['Помогает находить направление на южный полюс мира.'],[[12.44,-63.1],[12.52,-57.11],[12.80,-59.69],[12.25,-58.75]],[[0,1],[2,3]]);
+co('c-leo','Лев','Leo','947','Регул (около 79 св. лет)','Зодиакальное созвездие.',['С ним связан метеорный поток Леониды.'],[[10.14,11.97],[10.12,16.76],[10.33,19.84],[10.28,23.42],[9.88,26.0],[9.76,23.77],[11.24,20.52],[11.82,14.57],[11.24,15.43]],[[0,1],[1,2],[2,3],[3,4],[4,5],[2,6],[6,7],[7,8],[8,0],[6,8]]);
+/* Аппараты */
+function cr(id,name,en,type,desc,size,mass,dist,temp,facts,shape){add(id,'craft',name,en,type,desc,size,mass,dist,temp,facts,{k:'craft',shape})}
+cr('iss','МКС','ISS International Space Station','Орбитальная станция','Международная космическая станция — обитаемая лаборатория на низкой околоземной орбите.','Около 109 м в размахе','Около 420 т','Около 400 км над Землёй','Снаружи примерно от −150 до +120 °C в зависимости от освещения',['Постоянно обитаема с ноября 2000 года.','Один виток — около 90 минут.'],'station');
+cr('hubble','Телескоп Hubble','Hubble Space Telescope','Космический телескоп','Телескоп видимого, ультрафиолетового и ближнего инфракрасного диапазонов.','Длина около 13,2 м; зеркало 2,4 м','Около 11 т при запуске','Низкая околоземная орбита (около 500 км)','Внешние поверхности испытывают большие перепады; приборы термостатируются',['Запущен 24 апреля 1990 года.'],'tube');
+cr('jwst','James Webb','JWST James Webb Space Telescope','Инфракрасный космический телескоп','Крупнейший на сегодня действующий космический телескоп.','Зеркало 6,5 м; солнцезащитный экран около 21 × 14 м','Около 6,2 т при запуске','Около 1,5 млн км от Земли (окрестности точки L2)','Холодная сторона — ниже примерно −220 °C',['Главное зеркало состоит из 18 позолоченных бериллиевых сегментов.'],'webb');
+cr('voyager1','Voyager 1','Вояджер 1','Межпланетный и межзвёздный зонд','Самый далёкий от Земли рукотворный объект.','Антенна диаметром 3,7 м','Около 825 кг при запуске','1 световой день (≈25,9 млрд км) достигнут 18 ноября 2026 г.; аппарат продолжает удаляться','Единого значения нет',['Несёт «Золотую пластинку» с звуками и изображениями Земли.'],'voyager');
+cr('voyager2','Voyager 2','Вояджер 2','Межпланетный и межзвёздный зонд','Единственный аппарат, посетивший все четыре планеты-гиганта.','Антенна диаметром 3,7 м','Около 825 кг при запуске','Более 20 млрд км от Солнца; значение постоянно растёт','Единого значения нет',['Единственный пока посетил Уран и Нептун.'],'voyager');
+cr('newhorizons','New Horizons','Новые горизонты','Межпланетный зонд','Первый аппарат, исследовавший Плутон с пролётной траектории.','Примерно с рояль; антенна 2,1 м','Около 478 кг при запуске','Пояс Койпера, более 60 а. е. от Солнца','Единого значения нет',['Пролетел мимо объекта Аррокот 1 января 2019 года.'],'voyager');
+cr('curiosity','Curiosity','Кьюриосити марсоход','Марсоход','Научная лаборатория на колёсах в кратере Гейла.','Длина около 3 м (без манипулятора)','Около 900 кг','На Марсе; расстояние от Земли меняется примерно от 55 до 400 млн км','Зависит от марсианской погоды',['Питается от радиоизотопного генератора.'],'rover');
+cr('perseverance','Perseverance','Персеверанс марсоход','Марсоход','Марсоход в районе кратера Езеро, ищет следы древней жизни и собирает образцы.','Длина около 3 м (без манипулятора)','Около 1 025 кг','На Марсе; расстояние от Земли меняется примерно от 55 до 400 млн км','Зависит от марсианской погоды',['Доставил вертолёт Ingenuity — первый управляемый полёт на другой планете.'],'rover');
+cr('parker','Parker Solar Probe','Паркер солнечный зонд','Солнечный зонд','Аппарат, подлетающий к Солнцу ближе любого другого.','Около 3 м в высоту','Около 685 кг при запуске','В ближайших точках — около 6,1 млн км над поверхностью Солнца','Теплозащитный экран нагревается примерно до 1 000–1 400 °C',['Запущен в 2018 году.','В декабре 2024 года совершил рекордно близкий пролёт.'],'probe');
+
+const MISSIONS=[
+{id:'apollo11',name:'Apollo 11',date:'16 июля 1969',status:'Завершена (24 июля 1969)',obj:'moon',goal:'Высадить людей на Луну и безопасно вернуть их на Землю.',history:[['16.07.1969','Старт ракеты Saturn V с мыса Кеннеди.'],['20.07.1969','Посадка модуля Eagle в Море Спокойствия.'],['21.07.1969 (UTC)','Нил Армстронг, затем Базз Олдрин выходят на поверхность; Майкл Коллинз остаётся на орбите.'],['24.07.1969','Приводнение в Тихом океане.']],results:['Первая высадка людей на другое небесное тело.','Доставлено около 21,5 кг лунных образцов.','Установлены научные приборы, включая лазерный отражатель.']},
+{id:'voyager1m',name:'Voyager 1',date:'5 сентября 1977',status:'Миссия продолжается, но с 14 ноября 2026 г. научные и служебные данные не поступают (идёт только несущий сигнал)',obj:'voyager1',goal:'Исследовать Юпитер и Сатурн, затем внешние области гелиосферы и межзвёздную среду.',history:[['03.1979','Пролёт Юпитера.'],['11.1980','Пролёт Сатурна и Титана.'],['14.02.1990','Снимок «Бледно-голубая точка».'],['25.08.2012','Выход в межзвёздное пространство.'],['14.11.2026','Сбой передачи данных; инженеры разбираются.'],['18.11.2026','Расстояние в 1 световой день от Земли.']],results:['Открыты действующие вулканы на Ио.','Подробно изучены кольца Сатурна.','Первые прямые измерения межзвёздной среды.']},
+{id:'voyager2m',name:'Voyager 2',date:'20 августа 1977',status:'Действует в межзвёздном пространстве; часть приборов отключена для экономии энергии',obj:'voyager2',goal:'«Большой тур» по планетам-гигантам и исследование внешней гелиосферы.',history:[['07.1979','Пролёт Юпитера.'],['08.1981','Пролёт Сатурна.'],['01.1986','Первый пролёт Урана.'],['08.1989','Первый пролёт Нептуна.'],['05.11.2018','Выход в межзвёздное пространство.']],results:['Открыты новые спутники и кольца Урана и Нептуна.','Обнаружены выбросы на Тритоне.']},
+{id:'webbm',name:'James Webb',date:'25 декабря 2021',status:'Действует',obj:'jwst',goal:'Наблюдать в инфракрасном диапазоне ранние галактики, рождение звёзд и атмосферы экзопланет.',history:[['25.12.2021','Запуск на ракете Ariane 5.'],['01.2022','Развёртывание завершено, выход на орбиту около L2.'],['07.2022','Опубликованы первые научные изображения.']],results:['Наблюдения очень далёких ранних галактик.','Обнаружен углекислый газ в атмосфере экзопланеты WASP-39b.','Детальные инфракрасные снимки областей звездообразования.']},
+{id:'hubblem',name:'Hubble',date:'24 апреля 1990',status:'Действует',obj:'hubble',goal:'Наблюдать Вселенную вне искажений земной атмосферы.',history:[['04.1990','Выведен на орбиту шаттлом Discovery.'],['12.1993','Первое обслуживание: исправлен дефект оптики.'],['1995','Снимки «Столпы Творения» и Hubble Deep Field.'],['05.2009','Пятая, последняя обслуживающая экспедиция.']],results:['Помог уточнить скорость расширения Вселенной.','Вклад в открытие ускоренного расширения.','Показал огромное число далёких галактик.']},
+{id:'curiositym',name:'Curiosity',date:'26 ноября 2011',status:'Действует в кратере Гейла',obj:'curiosity',goal:'Выяснить, были ли на Марсе условия, пригодные для микробной жизни.',history:[['06.08.2012','Посадка в кратере Гейла.'],['2014','Достиг подножия горы Шарпа.'],['09.2026','Пройден рубеж 5 000 марсианских суток.']],results:['Доказано существование древней озёрной среды с условиями, пригодными для микробов.','Обнаружены органические молекулы.','Измерен радиационный фон на пути и на поверхности.']},
+{id:'perseverancem',name:'Perseverance',date:'30 июля 2020',status:'По сообщению NASA от 19 ноября 2026 г., научная работа приостановлена из-за неисправностей УКВ-радиостанций',obj:'perseverance',goal:'Искать признаки древней жизни, собирать образцы пород, испытывать новые технологии.',history:[['18.02.2021','Посадка в кратере Езеро.'],['19.04.2021','Первый полёт вертолёта Ingenuity.'],['01.2024','Миссия Ingenuity завершена после 72 полётов.'],['07.2024','Найдена порода «Cheyava Falls» с возможными биосигнатурами.'],['10.2026','Рекорд пробега по другой планете; 30 октября — сбой радиосвязи.']],results:['Собраны образцы марсианских пород (их доставка на Землю пока не обеспечена).','Прибор MOXIE получил кислород из марсианской атмосферы.','Возможные биосигнатуры не являются доказательством жизни.']},
+{id:'newhorizonsm',name:'New Horizons',date:'19 января 2006',status:'Расширенная миссия в поясе Койпера',obj:'newhorizons',goal:'Впервые исследовать Плутон и его спутники, затем объекты пояса Койпера.',history:[['02.2007','Гравитационный манёвр у Юпитера.'],['14.07.2015','Пролёт Плутона.'],['01.01.2019','Пролёт объекта Аррокот.']],results:['Открыты молодые ледяные равнины и горы на Плутоне.','Изучен Харон.','Получены крупные планы первичного объекта пояса Койпера.']}
+];
+const FACTS=[
+['Где день длиннее года?','На Венере: оборот вокруг оси (≈243 сут.) дольше года (≈225 сут.). Но солнечные сутки там около 117 земных суток.'],
+['Какая планета самая горячая?','Венера (около +464 °C), а не ближайший к Солнцу Меркурий.'],
+['Видна ли Великая Китайская стена с Луны?','Нет, невооружённым глазом с Луны её не увидеть.'],
+['Что такое световой год?','Расстояние, а не время: около 9,46 триллиона км.'],
+['Какая звезда ближайшая после Солнца?','Проксима Центавра, 4,24 светового года.'],
+['Может ли Сатурн плавать?','Его средняя плотность меньше плотности воды, но такого океана не существует, да и газовый гигант не сохранил бы форму.'],
+['Всегда ли мы видим одну сторону Луны?','Почти: из-за либраций суммарно можно увидеть около 59 % поверхности.'],
+['Слышен ли звук в космосе?','В почти пустом межпланетном пространстве обычный звук не распространяется так, чтобы человек мог его услышать.']];
+
+'use strict';
+/* Упрощённые схематичные контуры материков — только для режима без сети. [долгота, широта] */
+const P=s=>s.split(' ').map(p=>p.split(',').map(Number));
+const LAND_SIMPLE=[
+P('-168,66 -156,71 -125,70 -95,69 -82,73 -65,60 -56,52 -66,45 -70,42 -76,35 -81,31 -80,25 -83,29 -90,29 -97,26 -97,20 -90,19 -87,21 -88,16 -83,15 -83,9 -78,9 -81,7 -86,12 -95,16 -105,20 -110,24 -115,30 -121,35 -124,40 -124,48 -133,55 -141,60 -152,59 -165,55 -158,59 -166,62'),
+P('-78,9 -72,12 -62,10 -52,5 -50,0 -35,-6 -39,-14 -41,-22 -48,-25 -53,-34 -58,-38 -65,-42 -66,-50 -69,-55 -75,-50 -73,-40 -71,-30 -70,-18 -76,-14 -81,-5 -77,2'),
+P('-17,21 -13,28 -6,36 10,37 11,33 20,31 25,32 34,31 37,22 43,12 51,12 45,2 40,-4 40,-15 35,-24 28,-33 18,-35 12,-17 13,-7 9,0 9,4 -4,5 -8,4 -17,12'),
+P('-10,36 -9,43 -1,44 -5,48 2,51 8,54 8,57 11,56 10,54 20,55 24,60 30,60 22,60 21,65 18,60 11,59 5,58 5,62 14,68 26,71 40,68 44,68 60,69 73,73 100,77 113,74 140,72 160,70 180,69 180,65 163,60 160,52 156,51 156,58 142,59 135,55 141,53 130,42 129,35 126,35 125,39 118,39 122,31 117,23 108,21 109,12 105,9 100,13 103,1 98,8 94,16 90,22 80,15 77,8 73,18 67,25 57,25 52,28 48,30 56,26 60,23 52,17 43,13 39,21 34,28 36,36 27,37 26,40 41,41 37,45 30,45 28,41 23,40 22,37 19,42 14,45 18,40 16,38 10,44 3,43 -5,36'),
+P('114,-22 122,-17 130,-12 136,-12 136,-15 141,-17 142,-11 146,-19 153,-27 150,-37 140,-38 131,-32 115,-34'),
+P('-73,78 -60,82 -30,83 -20,75 -25,70 -42,60 -50,62 -55,70 -68,76'),
+P('-180,-70 -120,-74 -75,-72 -62,-64 -58,-65 -62,-75 -30,-78 0,-70 40,-69 90,-66 140,-67 170,-72 180,-70 180,-90 -180,-90'),
+P('-5,50 1,51 0,53 -2,56 -3,58 -6,58 -5,54 -3,53 -5,52'),P('130,31 136,34 140,35 142,40 145,44 140,43 136,37 130,34'),P('44,-25 43,-16 49,-12 50,-16 47,-25'),P('95,5 106,-6 104,-3'),P('109,1 117,7 119,1 116,-4 110,-3'),P('131,-1 141,-3 150,-10 141,-9 134,-4'),P('167,-45 174,-41 178,-38 173,-35 171,-42')];
+/* Крупные страны: ISO2|название|столица|широта|долгота|площадь тыс. км² (округлённо) */
+const COUNTRIES=`KZ|Казахстан|Астана|51.17|71.43|2725
+RU|Россия|Москва|55.75|37.62|17098
+CN|Китай|Пекин|39.9|116.4|9600
+IN|Индия|Нью-Дели|28.61|77.21|3287
+US|США|Вашингтон|38.9|-77.04|9830
+CA|Канада|Оттава|45.42|-75.7|9985
+BR|Бразилия|Бразилиа|-15.79|-47.88|8510
+AU|Австралия|Канберра|-35.28|149.13|7692
+AR|Аргентина|Буэнос-Айрес|-34.6|-58.38|2780
+MX|Мексика|Мехико|19.43|-99.13|1964
+GB|Великобритания|Лондон|51.51|-0.13|244
+FR|Франция|Париж|48.86|2.35|
+DE|Германия|Берлин|52.52|13.4|357
+ES|Испания|Мадрид|40.42|-3.7|506
+IT|Италия|Рим|41.9|12.5|302
+NO|Норвегия|Осло|59.91|10.75|
+SE|Швеция|Стокгольм|59.33|18.07|450
+PL|Польша|Варшава|52.23|21.01|313
+UA|Украина|Киев|50.45|30.52|604
+BY|Беларусь|Минск|53.9|27.57|208
+TR|Турция|Анкара|39.93|32.86|784
+IR|Иран|Тегеран|35.69|51.39|1648
+SA|Саудовская Аравия|Эр-Рияд|24.71|46.68|2150
+EG|Египет|Каир|30.04|31.24|1002
+ZA|ЮАР|Претория|-25.75|28.19|1221
+NG|Нигерия|Абуджа|9.08|7.4|924
+KE|Кения|Найроби|-1.29|36.82|580
+DZ|Алжир|Алжир|36.75|3.06|2382
+CD|ДР Конго|Киншаса|-4.32|15.31|2345
+ET|Эфиопия|Аддис-Абеба|9.03|38.74|1104
+JP|Япония|Токио|35.68|139.69|378
+KR|Южная Корея|Сеул|37.57|126.98|100
+ID|Индонезия|Джакарта|-6.2|106.85|1905
+TH|Таиланд|Бангкок|13.76|100.5|513
+VN|Вьетнам|Ханой|21.03|105.85|331
+PK|Пакистан|Исламабад|33.68|73.05|
+UZ|Узбекистан|Ташкент|41.3|69.24|449
+KG|Кыргызстан|Бишкек|42.87|74.59|200
+TJ|Таджикистан|Душанбе|38.56|68.77|143
+TM|Туркменистан|Ашхабад|37.96|58.33|491
+MN|Монголия|Улан-Батор|47.89|106.91|1564
+AF|Афганистан|Кабул|34.56|69.21|652
+GE|Грузия|Тбилиси|41.72|44.79|
+AZ|Азербайджан|Баку|40.41|49.87|87
+AM|Армения|Ереван|40.18|44.51|30
+PE|Перу|Лима|-12.05|-77.04|1285
+CO|Колумбия|Богота|4.71|-74.07|1142
+CL|Чили|Сантьяго|-33.45|-70.67|756
+NZ|Новая Зеландия|Веллингтон|-41.29|174.78|268`.split('\n').map(l=>{const a=l.split('|');return{iso:a[0],name:a[1],cap:a[2],lat:+a[3],lon:+a[4],area:a[5]?+a[5]:null}});
+const GEO_LABELS={continents:[['Евразия',52,90],['Африка',6,20],['Северная Америка',48,-102],['Южная Америка',-14,-60],['Австралия',-25,134],['Антарктида',-80,20]],
+oceans:[['Тихий океан',0,-150],['Атлантический океан',20,-40],['Индийский океан',-22,80],['Северный Ледовитый океан',82,0],['Южный океан',-62,110]],
+points:[['Эверест 8 849 м',27.99,86.93],['Марианская впадина ≈10 900 м',11.35,142.2],['Мёртвое море',31.5,35.48],['Байкал',53.5,108],['Амазонка (устье)',-.2,-50],['Нил (дельта)',31,31],['Килиманджаро 5 895 м',-3.07,37.35],['Байконур',45.96,63.31],['Мыс Канаверал',28.4,-80.6]]};
+
+'use strict';
+const TAU=Math.PI*2,D2R=Math.PI/180;
+const clamp=(v,a,b)=>v<a?a:v>b?b:v;
+const hex=h=>{h=h.slice(1);if(h.length===3)h=h.replace(/./g,'$&$&');return[0,2,4].map(i=>parseInt(h.substr(i,2),16))};
+function rng(s){let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h=Math.imul(h^h>>>15,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}}
+function hh(x,y,z){let h=Math.imul(x,374761393)+Math.imul(y,668265263)+Math.imul(z,1442695041)|0;h=Math.imul(h^h>>>13,1274126177);return((h^h>>>16)>>>0)/4294967296}
+function noise(x,y,z){const X=Math.floor(x),Y=Math.floor(y),Z=Math.floor(z);x-=X;y-=Y;z-=Z;const u=x*x*(3-2*x),v=y*y*(3-2*y),w=z*z*(3-2*z),L=(a,b,t)=>a+(b-a)*t;
+return L(L(L(hh(X,Y,Z),hh(X+1,Y,Z),u),L(hh(X,Y+1,Z),hh(X+1,Y+1,Z),u),v),L(L(hh(X,Y,Z+1),hh(X+1,Y,Z+1),u),L(hh(X,Y+1,Z+1),hh(X+1,Y+1,Z+1),u),v),w)}
+function fbm(x,y,z,o){let s=0,a=.5;for(let i=0;i<o;i++){s+=a*noise(x,y,z);x*=2.03;y*=2.03;z*=2.03;a*=.5}return s/(1-Math.pow(.5,o))}
+function ramp(cols,t){t=clamp(t,0,.9999)*(cols.length-1);const i=t|0,f=t-i,a=cols[i],b=cols[i+1];return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f]}
+function mkCanvas(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c}
+const texCache=new Map();
+/* Процедурные (художественные) текстуры поверхностей */
+function planetTexture(o,w){
+ const key=o.id+w+(o.id==='earth'&&typeof geoData!=='undefined'&&geoData?'g':'');if(texCache.has(key))return texCache.get(key);
+ const v=o.viz,h=w/2,c=mkCanvas(w,h),g=c.getContext('2d');
+ if(v.k==='earth'){drawEarth(c,typeof geoData!=='undefined'?geoData:null,{clouds:1});texCache.set(key,c);return c}
+ const img=g.createImageData(w,h),d=img.data,r=rng(o.id),off=r()*50;
+ const cols=(v.k==='star'?['#000',v.c,v.c,'#fff']:v.c||['#777','#aaa','#ddd']).map(hex);
+ if(v.k==='star'){const b=hex(v.c);cols.length=0;cols.push(b.map(q=>q*.55),b,b.map(q=>q+(255-q)*.7))}
+ for(let y=0;y<h;y++){const lat=(.5-(y+.5)/h)*Math.PI,cl=Math.cos(lat),sy=Math.sin(lat);
+  for(let x=0;x<w;x++){const lon=((x+.5)/w-.5)*TAU,px=cl*Math.sin(lon),pz=cl*Math.cos(lon);let t;
+   if(v.k==='gas'){const wob=fbm(px*3+off,sy*3,pz*3,4)-.5,band=sy*(v.soft?5:11)+wob*(v.soft?.7:1.6);t=.5+.5*Math.sin(band*2.1)*(v.soft?.28:.62)+(fbm(px*5,sy*22+off,pz*5,3)-.5)*(v.soft?.2:.55)}
+   else if(v.k==='cloud'){const q=fbm(px*2+off,sy*2,pz*2,3);t=fbm(px*2+q*2,sy*6+q*2,pz*2+off,4)*1.7-.35}
+   else if(v.k==='star'){t=(fbm(px*14+off,sy*14,pz*14,4)-.5)*2+.55}
+   else{t=(fbm(px*2.4+off,sy*2.4,pz*2.4,5)-.5)*2.1+.5+(noise(px*40,sy*40,pz*40)-.5)*.16}
+   let c3=ramp(cols,t);
+   if(v.k==='mars'){const dk=fbm(px*1.7+9,sy*1.7,pz*1.7,4);if(dk>.54)c3=c3.map(q=>q*(1-Math.min(.35,(dk-.54)*3)));if(Math.abs(sy)>.93+(noise(px*9,sy*9,pz*9)-.5)*.05)c3=[235,232,228]}
+   const i=(y*w+x)*4;d[i]=c3[0];d[i+1]=c3[1];d[i+2]=c3[2];d[i+3]=255}}
+ g.putImageData(img,0,0);
+ if(v.crater){const n=Math.round(150*v.crater);for(let i=0;i<n;i++){const x=r()*w,y=h*(.08+r()*.84),R=Math.pow(r(),3)*w*.028+w*.003,sx=1/Math.max(.3,Math.sin(y/h*Math.PI));
+   g.save();g.translate(x,y);g.scale(sx,1);const gr=g.createRadialGradient(0,0,0,0,0,R);gr.addColorStop(0,'rgba(0,0,0,.2)');gr.addColorStop(.7,'rgba(0,0,0,.12)');gr.addColorStop(.85,'rgba(255,255,255,.28)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.beginPath();g.arc(0,0,R,0,TAU);g.fill();g.restore()}}
+ if(v.spot){const dark=v.spot===2;g.save();g.translate(w*.56,h*(dark?.6:.625));g.scale(1.9,1);const gr=g.createRadialGradient(0,0,0,0,0,h*.065);gr.addColorStop(0,dark?'rgba(15,28,90,.85)':'rgba(170,70,45,.95)');gr.addColorStop(.7,dark?'rgba(20,35,100,.6)':'rgba(190,100,65,.8)');gr.addColorStop(1,'rgba(240,220,190,0)');g.fillStyle=gr;g.beginPath();g.arc(0,0,h*.065,0,TAU);g.fill();g.restore()}
+ texCache.set(key,c);return c}
+/* Карта Земли в равнопромежуточной проекции */
+function drawEarth(c,geo,layers,selected){
+ const g=c.getContext('2d'),w=c.width,h=c.height,X=l=>(l+180)/360*w,Y=l=>(90-l)/180*h;
+ const sea=g.createLinearGradient(0,0,0,h);sea.addColorStop(0,'#123a63');sea.addColorStop(.5,'#0e5489');sea.addColorStop(1,'#123a63');g.fillStyle=sea;g.fillRect(0,0,w,h);
+ const trace=ring=>{ring.forEach((p,i)=>i?g.lineTo(X(p[0]),Y(p[1])):g.moveTo(X(p[0]),Y(p[1])));g.closePath()};
+ const fillFor=lat=>{const a=Math.abs(lat);return a>66?'#dfe8ec':a>52?'#3f6b4c':a>35?'#577f45':a>16?'#a89257':'#34773f'};
+ const grad=g.createLinearGradient(0,0,0,h);[85,70,64,52,40,28,18,5,-5,-18,-28,-40,-55,-64,-70,-88].forEach(l=>grad.addColorStop((90-l)/180,fillFor(l)));
+ g.fillStyle=grad;
+ if(geo){for(const f of geo){g.beginPath();f.rings.forEach(trace);g.fill('evenodd')}
+  if(layers.borders){g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=w/2048;for(const f of geo){g.beginPath();f.rings.forEach(trace);g.stroke()}}
+  if(selected){const f=geo.find(q=>q.iso===selected);if(f){g.fillStyle='rgba(255,190,50,.85)';g.beginPath();f.rings.forEach(trace);g.fill('evenodd')}}}
+ else for(const ring of LAND_SIMPLE){g.beginPath();trace(ring);g.fill()}
+ g.fillStyle='#e6eef2';g.fillRect(0,Y(-78),w,h);
+ if(layers.clouds){const s=mkCanvas(384,192),sg=s.getContext('2d'),im=sg.createImageData(384,192);for(let y=0;y<192;y++){const la=(.5-y/192)*Math.PI,cl=Math.cos(la),sy=Math.sin(la);for(let x=0;x<384;x++){const lo=x/384*TAU,a=clamp((fbm(cl*Math.sin(lo)*4+7,sy*9,cl*Math.cos(lo)*4,5)-.5)*4,0,.8),i=(y*384+x)*4;im.data[i]=im.data[i+1]=im.data[i+2]=255;im.data[i+3]=a*255}}sg.putImageData(im,0,0);g.drawImage(s,0,0,w,h)}
+ if(layers.grid){g.lineWidth=w/1600;g.strokeStyle='rgba(190,225,255,.35)';g.beginPath();for(let l=-180;l<=180;l+=30){g.moveTo(X(l),0);g.lineTo(X(l),h)}for(let l=-60;l<=60;l+=30){g.moveTo(0,Y(l));g.lineTo(w,Y(l))}g.stroke()}
+ if(layers.lines){g.lineWidth=w/900;[[0,'#ffd34d'],[23.44,'#ff8a65'],[-23.44,'#ff8a65'],[66.56,'#8de1ff'],[-66.56,'#8de1ff']].forEach(([l,col])=>{g.strokeStyle=col;g.beginPath();g.moveTo(0,Y(l));g.lineTo(w,Y(l));g.stroke()})}
+}
+function ringTexture(kind){const c=mkCanvas(512,4),g=c.getContext('2d'),r=rng('ring'+kind);for(let x=0;x<512;x++){const t=x/512;let a,col;
+ if(kind===1){a=t<.18?.18+r()*.1:t<.62?.75+r()*.2:t<.67?.05:t<.9?.55+r()*.15:t<.92?.1:.45;col=t<.18?'150,130,110':t<.62?'225,205,165':'200,185,155'}else{a=[.12,.3,.55,.97].some(q=>Math.abs(t-q)<(q>.9?.015:.006))?.65:0;col='180,200,205'}
+ g.fillStyle=`rgba(${col},${a})`;g.fillRect(x,0,1,4)}return c}
+/* Матрицы 4×4 (по столбцам) */
+const M={mul(a,b){const o=new Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];return o},
+ persp(f,as,n,fr){const t=1/Math.tan(f/2);return[t/as,0,0,0,0,t,0,0,0,0,(fr+n)/(n-fr),-1,0,0,2*fr*n/(n-fr),0]},
+ tr(x,y,z){return[1,0,0,0,0,1,0,0,0,0,1,0,x,y,z,1]},sc(s){return[s,0,0,0,0,s,0,0,0,0,s,0,0,0,0,1]},
+ rx(a){const c=Math.cos(a),s=Math.sin(a);return[1,0,0,0,0,c,s,0,0,-s,c,0,0,0,0,1]},ry(a){const c=Math.cos(a),s=Math.sin(a);return[c,0,-s,0,0,1,0,0,s,0,c,0,0,0,0,1]},rz(a){const c=Math.cos(a),s=Math.sin(a);return[c,s,0,0,-s,c,0,0,0,0,1,0,0,0,0,1]},
+ ap(m,v){return[0,1,2].map(r=>m[r]*v[0]+m[4+r]*v[1]+m[8+r]*v[2]+m[12+r]*(v[3]===undefined?1:v[3]))}};
+const FOV=42*D2R;
+/* Жесты: вращение одним пальцем, масштаб двумя, короткое касание — выбор */
+function gestures(el,h){const pts=new Map();let moved=0,pd=0,multi=false;
+ const pos=e=>{const r=el.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+ const down=e=>{try{el.setPointerCapture(e.pointerId)}catch(_){}pts.set(e.pointerId,pos(e));if(pts.size===1){moved=0;multi=false}else{multi=true;const[a,b]=[...pts.values()];pd=Math.hypot(a[0]-b[0],a[1]-b[1])}};
+ const move=e=>{if(!pts.has(e.pointerId))return;const o=pts.get(e.pointerId),n=pos(e);pts.set(e.pointerId,n);
+  if(pts.size===1){const dx=n[0]-o[0],dy=n[1]-o[1];moved+=Math.abs(dx)+Math.abs(dy);h.drag(dx,dy)}else{const[a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),cx=(a[0]+b[0])/2,cy=(a[1]+b[1])/2;if(pd>0&&d>0)h.zoom(d/pd,cx,cy);pd=d;if(h.pan2)h.drag((n[0]-o[0])/2,(n[1]-o[1])/2)}};
+ const up=e=>{if(!pts.has(e.pointerId))return;const p=pos(e);pts.delete(e.pointerId);if(!pts.size&&!multi&&moved<9&&e.type==='pointerup'&&h.tap)h.tap(p[0],p[1])};
+ el.addEventListener('pointerdown',down);el.addEventListener('pointermove',move);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+ el.addEventListener('wheel',e=>{e.preventDefault();const p=pos(e);h.zoom(Math.exp(-e.deltaY*.0012),p[0],p[1])},{passive:false});
+ el.addEventListener('keydown',e=>{const k={ArrowLeft:[-14,0],ArrowRight:[14,0],ArrowUp:[0,-14],ArrowDown:[0,14]}[e.key];if(k){h.drag(...k);e.preventDefault()}else if(e.key==='+'||e.key==='=')h.zoom(1.2);else if(e.key==='-')h.zoom(1/1.2)})}
+/* Мягкая отрисовка шара на Canvas 2D (упрощённый режим и миниатюры) */
+function softSphere(g,cx,cy,R,tex,rot,light){
+ const S=Math.max(2,Math.round(R*2)),c=mkCanvas(S,S),cg=c.getContext('2d'),im=cg.createImageData(S,S),tw=tex.width,th=tex.height;
+ if(!tex._d)tex._d=tex.getContext('2d').getImageData(0,0,tw,th).data;const t=tex._d;
+ for(let y=0;y<S;y++)for(let x=0;x<S;x++){const nx=(x+.5)/S*2-1,ny=1-(y+.5)/S*2,q=nx*nx+ny*ny;if(q>1)continue;const nz=Math.sqrt(1-q),p=M.ap(rot,[nx,ny,nz,0]),lat=Math.asin(clamp(p[1],-1,1)),lon=Math.atan2(p[0],p[2]);
+  const u=clamp((lon/TAU+.5)*tw|0,0,tw-1),v=clamp((.5-lat/Math.PI)*th|0,0,th-1),j=(v*tw+u)*4,l=light?.12+.95*Math.max(0,nx*-.55+ny*.35+nz*.75):.55+.45*nz,i=(y*S+x)*4;
+  im.data[i]=t[j]*l;im.data[i+1]=t[j+1]*l;im.data[i+2]=t[j+2]*l;im.data[i+3]=clamp((1-q)*R*180,0,255)}
+ cg.putImageData(im,0,0);g.drawImage(c,cx-R,cy-R,R*2,R*2)}
+const VS='attribute vec3 p;attribute vec2 t;uniform mat4 mvp,mdl;varying vec2 vt;varying vec3 vn,vw;void main(){vt=t;vn=(mdl*vec4(p,0.)).xyz;vw=(mdl*vec4(p,1.)).xyz;gl_Position=mvp*vec4(p,1.);}';
+const FS='precision mediump float;uniform sampler2D s;uniform vec3 L,col,eye;uniform int mode;uniform float lit;varying vec2 vt;varying vec3 vn,vw;void main(){vec3 n=normalize(vn);vec3 V=normalize(eye-vw);'+
+'if(mode==0){float d=max(dot(n,L),0.);float k=mix(1.,.10+1.0*d,lit);gl_FragColor=vec4(texture2D(s,vt).rgb*k,1.);}'+
+'else if(mode==1){float mu=max(dot(n,V),0.);gl_FragColor=vec4(texture2D(s,vt).rgb*(.55+.6*mu),1.);}'+
+'else if(mode==2){float mu=abs(dot(n,V));float a=pow(clamp(mu*1.9,0.,1.),2.)*clamp(1.-mu*1.3,0.,1.)*2.4;float d=mix(1.,clamp(dot(n,L)+.45,0.08,1.),lit);gl_FragColor=vec4(col,clamp(a*d,0.,1.));}'+
+'else{vec4 c=texture2D(s,vt);float b=dot(vw,L);float sh=(lit>.5&&b<0.&&length(vw-L*b)<1.)?.22:1.;gl_FragColor=vec4(c.rgb*sh,c.a);}}';
+/* 3D-просмотрщик: WebGL, при недоступности — Canvas 2D */
+function Viewer(box,spec){
+ const self={yaw:spec.yaw||0,pitch:spec.pitch===undefined?.28:spec.pitch,dist:spec.dist||4,spin:0,auto:spec.auto!==false,lit:true,moonsOn:true,labels:true,simple:false,dead:false};
+ const cv=mkCanvas(2,2),ov=mkCanvas(2,2);cv.className='gl';ov.className='ov';cv.tabIndex=0;cv.setAttribute('aria-label','Интерактивная 3D-модель: перетаскивайте для вращения');box.append(cv,ov);
+ const og=ov.getContext('2d');let gl=null;
+ if(!spec.forceSimple)try{gl=cv.getContext('webgl',{antialias:!spec.eco,alpha:true,premultipliedAlpha:false})}catch(e){}
+ self.simple=!gl;let P,loc,sphere,ring,texMain,texRing,moonTex=[],W=0,H=0,dirty=true,softT=0;
+ const tilt=(spec.tilt>90?180-spec.tilt:spec.tilt||0)*D2R;
+ function buf(v,i){const a=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,a);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.STATIC_DRAW);const b=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,b);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(i),gl.STATIC_DRAW);return{a,b,n:i.length}}
+ function mkSphere(n,m){const v=[],i=[];for(let y=0;y<=m;y++){const la=(.5-y/m)*Math.PI;for(let x=0;x<=n;x++){const lo=(x/n-.5)*TAU;v.push(Math.cos(la)*Math.sin(lo),Math.sin(la),Math.cos(la)*Math.cos(lo),x/n,y/m)}}for(let y=0;y<m;y++)for(let x=0;x<n;x++){const a=y*(n+1)+x,b=a+n+1;i.push(a,b,a+1,a+1,b,b+1)}return buf(v,i)}
+ function mkRing(a,b){const v=[],i=[],n=128;for(let k=0;k<=n;k++){const t=k/n*TAU,s=Math.sin(t),c=Math.cos(t);v.push(s*a,0,c*a,0,.5,s*b,0,c*b,1,.5)}for(let k=0;k<n;k++){const q=k*2;i.push(q,q+1,q+2,q+2,q+1,q+3)}return buf(v,i)}
+ function tex(c){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(a=>gl.texParameteri(gl.TEXTURE_2D,a[0],a[1]));return t}
+ function init(){const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o};
+  P=gl.createProgram();gl.attachShader(P,sh(gl.VERTEX_SHADER,VS));gl.attachShader(P,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(P);gl.useProgram(P);
+  loc={p:gl.getAttribLocation(P,'p'),t:gl.getAttribLocation(P,'t')};['mvp','mdl','L','col','eye','mode','lit'].forEach(n=>loc[n]=gl.getUniformLocation(P,n));
+  sphere=mkSphere(spec.eco?48:96,spec.eco?24:48);texMain=tex(spec.tex);
+  if(spec.ring){ring=mkRing(spec.ring===1?1.24:1.6,spec.ring===1?2.27:2.0);texRing=tex(ringTexture(spec.ring))}
+  moonTex=(spec.moons||[]).map(m=>tex(m.tex))}
+ if(gl)try{init()}catch(e){console.warn(e);gl=null;self.simple=true;const n=mkCanvas(2,2);n.className='gl';n.tabIndex=0;cv.replaceWith(n);self.canvas=n}
+ const surface=self.canvas||cv;let g2=self.simple?surface.getContext('2d'):null;
+ surface.addEventListener('webglcontextlost',e=>{e.preventDefault();if(!self.dead&&spec.onLost)spec.onLost()});
+ const rotModel=()=>M.mul(M.rz(-tilt),M.ry(self.spin));
+ const view=()=>M.mul(M.tr(0,0,-self.dist),M.mul(M.rx(self.pitch),M.ry(self.yaw)));
+ function resize(){const r=box.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,spec.eco?1:2),w=Math.round(r.width*dpr),h=Math.round(r.height*dpr);if(w&&h&&(w!==W||h!==H)){W=w;H=h;surface.width=ov.width=w;surface.height=ov.height=h;dirty=true}return{r,dpr}}
+ function draw(mesh,t,mdl,vp,mode,col){gl.bindBuffer(gl.ARRAY_BUFFER,mesh.a);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,mesh.b);gl.enableVertexAttribArray(loc.p);gl.vertexAttribPointer(loc.p,3,gl.FLOAT,false,20,0);gl.enableVertexAttribArray(loc.t);gl.vertexAttribPointer(loc.t,2,gl.FLOAT,false,20,12);gl.bindTexture(gl.TEXTURE_2D,t);gl.uniformMatrix4fv(loc.mvp,false,M.mul(vp,mdl));gl.uniformMatrix4fv(loc.mdl,false,mdl);gl.uniform1i(loc.mode,mode);gl.uniform3fv(loc.col,col||[1,1,1]);gl.drawElements(gl.TRIANGLES,mesh.n,gl.UNSIGNED_SHORT,0)}
+ let clock=0,lastKey='';
+ self.frame=(dt)=>{if(self.dead)return;if(self.auto){self.spin+=dt*(spec.spinSpeed||.12)*(spec.retro?-1:1);clock+=dt;dirty=true}
+  const{dpr}=resize();if(!W)return;const key=[self.yaw,self.pitch,self.dist,self.spin,self.lit,self.moonsOn,self.labels].join();if(key!==lastKey){dirty=true;lastKey=key}if(!dirty)return;
+  const asp=W/H,vp=M.mul(M.persp(FOV,asp,.05,100),view());
+  og.clearRect(0,0,W,H);
+  if(gl){gl.viewport(0,0,W,H);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.depthMask(true);
+   const Rv=M.mul(M.rx(self.pitch),M.ry(self.yaw)),eye=[Rv[2]*self.dist,Rv[6]*self.dist,Rv[10]*self.dist];gl.uniform3fv(loc.eye,eye);gl.uniform3f(loc.L,.78,.22,.58);gl.uniform1f(loc.lit,self.lit?1:0);
+   draw(sphere,texMain,rotModel(),vp,spec.emissive?1:0);
+   if(self.moonsOn)(spec.moons||[]).forEach((m,i)=>{const a=clock*m.speed+i*2.1,mdl=M.mul(M.rz(-tilt),M.mul(M.ry(a),M.mul(M.tr(0,0,m.d),M.sc(m.r))));draw(sphere,moonTex[i],mdl,vp,0);m._p=M.ap(mdl,[0,0,0])});
+   gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
+   if(spec.atmo){gl.enable(gl.CULL_FACE);gl.cullFace(gl.BACK);draw(sphere,texMain,M.sc(1.075),vp,2,hex(spec.atmo).map(q=>q/255));gl.disable(gl.CULL_FACE)}
+   if(spec.emissive){gl.enable(gl.CULL_FACE);draw(sphere,texMain,M.sc(1.12),vp,2,hex(spec.emissive).map(q=>q/255));gl.disable(gl.CULL_FACE)}
+   if(ring)draw(ring,texRing,rotModel(),vp,3);gl.depthMask(true);
+  }else{const now=performance.now();if(now-softT<(self.auto?120:40))return;softT=now;g2.clearRect(0,0,W,H);
+   const R=H/2/Math.tan(FOV/2)/Math.sqrt(Math.max(.1,self.dist*self.dist-1)),inv=m=>[m[0],m[4],m[8],0,m[1],m[5],m[9],0,m[2],m[6],m[10],0,0,0,0,1];
+   const mv=M.mul(M.mul(M.rx(self.pitch),M.ry(self.yaw)),rotModel()),ringArc=(a0,a1)=>{if(!spec.ring)return;const base=spec.ring===1?[1.35,1.55,1.75,2.05,2.2]:[1.65,2];g2.strokeStyle=spec.ring===1?'rgba(220,200,160,.6)':'rgba(180,200,205,.4)';g2.lineWidth=R*(spec.ring===1?.09:.012);for(const q of base){g2.beginPath();let on=false;for(let k=0;k<=96;k++){const t=k/96*TAU,p=M.ap(mv,[Math.sin(t)*q,0,Math.cos(t)*q,0]);if(p[2]>=a0&&p[2]<a1){const x=W/2+p[0]*R,y=H/2-p[1]*R;on?g2.lineTo(x,y):g2.moveTo(x,y);on=true}else on=false}g2.stroke()}};
+   ringArc(-9,0);const S=Math.min(R,spec.eco?110:170),tmp=mkCanvas(Math.ceil(S*2),Math.ceil(S*2));softSphere(tmp.getContext('2d'),S,S,S,spec.tex,inv(mv),self.lit&&!spec.emissive);g2.drawImage(tmp,W/2-R,H/2-R,R*2,R*2);ringArc(0,9);
+   if(self.moonsOn)(spec.moons||[]).forEach((m,i)=>{const mdl=M.mul(M.rz(-tilt),M.mul(M.ry(clock*m.speed+i*2.1),M.tr(0,0,m.d)));m._p=M.ap(mdl,[0,0,0]);const q=M.ap(view(),m._p),f=H/2/Math.tan(FOV/2)/-q[2];if(q[2]<-.1){g2.fillStyle=m.color;g2.beginPath();g2.arc(W/2+q[0]*f,H/2-q[1]*f,Math.max(2,m.r*f),0,TAU);g2.fill()}})}
+  og.font=`${12*dpr}px system-ui,sans-serif`;og.textAlign='center';og.shadowColor='#000';og.shadowBlur=4*dpr;
+  const label=(world,text,dy,cull)=>{const q=M.ap(view(),world);if(q[2]>-.1)return;const f=H/2/Math.tan(FOV/2)/-q[2],x=W/2+q[0]*f,y=H/2-q[1]*f;
+   if(cull){const Rv=M.mul(M.rx(self.pitch),M.ry(self.yaw)),e=[Rv[2]*self.dist,Rv[6]*self.dist,Rv[10]*self.dist];if(world[0]*e[0]+world[1]*e[1]+world[2]*e[2]<1.08)return}
+   og.fillText(text,x,y+(dy||0)*dpr)};
+  if(self.labels&&self.moonsOn){og.fillStyle='#dfe6ff';(spec.moons||[]).forEach(m=>{if(m._p)label(m._p,m.name,-12)})}
+  if(spec.overlay)spec.overlay((lat,lon,text,color,dot)=>{const a=lat*D2R,b=lon*D2R,p=M.ap(rotModel(),[Math.cos(a)*Math.sin(b),Math.sin(a),Math.cos(a)*Math.cos(b),0]);og.fillStyle=color;if(dot){label(p,'●',4,true);label(p,text,-9,true)}else label(p,text,0,true)});
+  dirty=false};
+ self.redraw=()=>{dirty=true};
+ self.setTexture=c=>{spec.tex=c;delete c._d;if(gl){gl.deleteTexture(texMain);texMain=tex(c)}dirty=true};
+ self.zoom=f=>{self.dist=clamp(1+(self.dist-1)/f,spec.minDist||1.7,spec.maxDist||12);dirty=true};
+ self.reset=()=>{self.yaw=spec.yaw||0;self.pitch=spec.pitch===undefined?.28:spec.pitch;self.dist=spec.dist||4;self.spin=0;dirty=true};
+ self.pick=(x,y)=>{const r=surface.getBoundingClientRect(),t=Math.tan(FOV/2),d=[(x/r.width*2-1)*t*r.width/r.height,(1-y/r.height*2)*t,-1],R=M.mul(M.mul(M.rx(self.pitch),M.ry(self.yaw)),rotModel()),
+  tr=v=>[R[0]*v[0]+R[1]*v[1]+R[2]*v[2],R[4]*v[0]+R[5]*v[1]+R[6]*v[2],R[8]*v[0]+R[9]*v[1]+R[10]*v[2]],o=tr([0,0,self.dist]),k=tr(d),A=k[0]**2+k[1]**2+k[2]**2,B=2*(o[0]*k[0]+o[1]*k[1]+o[2]*k[2]),C=self.dist**2-1,D=B*B-4*A*C;
+  if(D<0)return null;const s=(-B-Math.sqrt(D))/(2*A),p=[o[0]+k[0]*s,o[1]+k[1]*s,o[2]+k[2]*s];return{lat:Math.asin(clamp(p[1],-1,1))/D2R,lon:Math.atan2(p[0],p[2])/D2R}};
+ gestures(surface,{drag:(dx,dy)=>{const k=.0075*clamp((self.dist-1)/2.5,.15,1.1);self.yaw+=dx*k;self.pitch=clamp(self.pitch+dy*k,-1.5,1.5)},zoom:f=>self.zoom(f),tap:(x,y)=>{if(spec.onTap)spec.onTap(self.pick(x,y))}});
+ self.destroy=()=>{self.dead=true;if(gl){const e=gl.getExtension('WEBGL_lose_context');if(e)e.loseContext()}box.innerHTML=''};
+ return self}
+/* Миниатюры-визуализации каталога */
+function thumb(o,w,h){
+ const c=mkCanvas(w,h),g=c.getContext('2d'),r=rng(o.id+'t'),v=o.viz,cx=w/2,cy=h/2,m=Math.min(w,h);
+ g.fillStyle='#070a1c';g.fillRect(0,0,w,h);
+ for(let i=0;i<w*h/700;i++){g.fillStyle=`rgba(220,230,255,${r()*.7})`;g.fillRect(r()*w,r()*h,1.2,1.2)}
+ const glow=(x,y,R,col,a)=>{const q=g.createRadialGradient(x,y,0,x,y,R);const k=hex(col);q.addColorStop(0,`rgba(${k},${a})`);q.addColorStop(1,`rgba(${k},0)`);g.fillStyle=q;g.beginPath();g.arc(x,y,R,0,TAU);g.fill()};
+ if(['rocky','gas','cloud','mars','earth'].includes(v.k)){let t;if(v.k==='earth'){t=mkCanvas(512,256);drawEarth(t,null,{clouds:1})}else t=planetTexture(o,256);
+  const R=m*(v.rings===1?.25:.37),ring=(a,b)=>{if(!v.rings)return;g.save();g.translate(cx,cy);g.rotate(v.rings===2?1.35:-.32);for(const q of v.rings===1?[1.35,1.55,1.75,2.05]:[1.7]){g.strokeStyle=v.rings===1?'rgba(222,203,162,.7)':'rgba(190,220,225,.5)';g.lineWidth=v.rings===1?R*.13:1.5;g.beginPath();g.ellipse(0,0,R*q,R*q*.3,0,a,b);g.stroke()}g.restore()};
+  if(v.atmo)glow(cx,cy,R*1.35,v.atmo,.45);ring(Math.PI,TAU);softSphere(g,cx,cy,R,t,M.mul(M.ry(v.k==='earth'?70*D2R:.4),M.rx(v.k==='earth'?-.35:-.15)),true);ring(0,Math.PI)}
+ else if(v.k==='star'){const R=m*.22*(v.r||1);glow(cx,cy,R*2.8,v.c,.7);softSphere(g,cx,cy,R,planetTexture(o,256),M.ry(1),false);glow(cx,cy,R*1.25,v.c,.35)}
+ else if(v.k==='galaxy'){g.save();g.translate(cx,cy);g.rotate(-.4);g.scale(1,v.tilt);glow(0,0,w*.46,v.c,.3);for(let i=0;i<2600;i++){const t=Math.pow(r(),.8),a=t*7+(i%v.arms)*TAU/v.arms+(r()-.5)*(.9-t*.3),R=t*w*.44;g.fillStyle=r()<.07?'#ff9ec4':r()<.5?v.c:'#fff';g.globalAlpha=.25+r()*.6;g.fillRect(Math.cos(a)*R+(r()-.5)*5,Math.sin(a)*R+(r()-.5)*5,1.4,1.4)}g.globalAlpha=1;glow(0,0,w*.13,'#fff1cf',1);if(v.dust){g.strokeStyle='rgba(40,20,15,.85)';g.lineWidth=w*.035;g.beginPath();g.arc(0,0,w*.3,.1,Math.PI-.1);g.stroke()}g.restore()}
+ else if(v.k==='nebula'){g.globalCompositeOperation='lighter';for(let i=0;i<70;i++){let a=r()*TAU,R=v.ring?m*.28+(r()-.5)*m*.09:Math.pow(r(),.8)*m*.38;glow(cx+Math.cos(a)*R*1.3,cy+Math.sin(a)*R*.85,m*(v.ring?.09:.08+r()*.18),v.c[i%(v.pillars?1:3)],v.ring?.3:.16)}g.globalCompositeOperation='source-over';
+  if(v.pillars)[[.28,.18,.13],[.5,.38,.11],[.69,.55,.09]].forEach(([x,top,wd])=>{for(let y=top;y<1.05;y+=.025){const px=(x+Math.sin(y*9+x*20)*.025)*w,rr=w*wd*(.35+(y-top)*.8);glow(px,y*h,rr,'#3b2115',.95);glow(px-rr*.5,y*h,rr*.35,'#d9a25a',.25)}glow(x*w,top*h,w*.07,'#ffd9a0',.6)});
+  for(let i=0;i<14;i++)glow(r()*w,r()*h,3+r()*5,'#ffffff',.9);if(v.ring)glow(cx,cy,6,'#ffffff',1)}
+ else if(v.k==='bh'&&o.id==='gaiabh1'){glow(w*.74,cy,m*.3,'#ffd98a',.8);g.fillStyle='#fff1c4';g.beginPath();g.arc(w*.74,cy,m*.09,0,TAU);g.fill();g.setLineDash([4,6]);g.strokeStyle='rgba(160,180,255,.5)';g.beginPath();g.ellipse(cx,cy,w*.25,h*.3,0,0,TAU);g.stroke();g.setLineDash([]);g.strokeStyle='rgba(190,205,255,.85)';g.lineWidth=2;g.shadowColor='#9ab0ff';g.shadowBlur=12;g.fillStyle='#000';g.beginPath();g.arc(w*.28,cy,m*.11,0,TAU);g.fill();g.stroke();g.shadowBlur=0}
+ else if(v.k==='bh'){g.save();g.translate(cx,cy);const R=m*(o.id==='m87'?.2:o.id==='cygx1'?.11:.17);
+  if(o.id==='m87'){const j=g.createLinearGradient(0,0,w*.45,-h*.4);j.addColorStop(0,'rgba(120,190,255,.95)');j.addColorStop(1,'rgba(120,190,255,0)');g.strokeStyle=j;g.lineWidth=m*.035;g.beginPath();g.moveTo(0,0);g.lineTo(w*.45,-h*.4);g.stroke()}
+  if(o.id==='cygx1'){const sx=-w*.32,sy=-h*.1;glow(sx,sy,m*.34,'#8fb8ff',.9);g.fillStyle='#dbe8ff';g.beginPath();g.arc(sx,sy,m*.14,0,TAU);g.fill();g.strokeStyle='rgba(150,190,255,.5)';g.lineWidth=m*.03;g.beginPath();g.moveTo(sx,sy);g.quadraticCurveTo(-w*.1,h*.2,0,R);g.stroke()}
+  glow(0,0,R*3,'#ff8a2a',.35);g.save();g.rotate(-.18);for(let i=0;i<22;i++){g.strokeStyle=`rgba(255,${120+i*5},${40+i*3},.22)`;g.lineWidth=2;g.beginPath();g.ellipse(0,0,R*(1.4+i*.065),R*(.32+i*.014),0,0,TAU);g.stroke()}g.restore();g.strokeStyle='#ffd08a';g.lineWidth=R*.16;g.shadowColor='#ff9a3d';g.shadowBlur=14;g.beginPath();g.arc(0,0,R*1.08,0,TAU);g.stroke();g.shadowBlur=0;g.fillStyle='#000';g.beginPath();g.arc(0,0,R,0,TAU);g.fill();g.rotate(-.18);g.strokeStyle='rgba(255,200,120,.85)';g.lineWidth=R*.13;g.beginPath();g.ellipse(0,0,R*2,R*.45,0,0,Math.PI);g.stroke();g.restore()}
+ else if(v.k==='const'){const s=v.stars,mean=Math.atan2(s.reduce((a,p)=>a+Math.sin(p[0]/24*TAU),0),s.reduce((a,p)=>a+Math.cos(p[0]/24*TAU),0)),dm=s.reduce((a,p)=>a+p[1],0)/s.length*D2R;
+  /* гномоническая проекция; восток слева, как на небе */
+  const pr=s.map(([ra,dec])=>{const a=ra/24*TAU-mean,d=dec*D2R,k=Math.sin(dm)*Math.sin(d)+Math.cos(dm)*Math.cos(d)*Math.cos(a);return[-Math.cos(d)*Math.sin(a)/k,-(Math.cos(dm)*Math.sin(d)-Math.sin(dm)*Math.cos(d)*Math.cos(a))/k]});
+  const xs=pr.map(p=>p[0]),ys=pr.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),k=Math.min(w*.76/(x1-x0||1),h*.76/(y1-y0||1)),q=pr.map(p=>[cx+(p[0]-(x0+x1)/2)*k,cy+(p[1]-(y0+y1)/2)*k]);
+  g.strokeStyle='rgba(140,170,255,.65)';g.lineWidth=1.4;v.lines.forEach(([a,b])=>{g.beginPath();g.moveTo(...q[a]);g.lineTo(...q[b]);g.stroke()});q.forEach(p=>{glow(p[0],p[1],9,'#9fb8ff',.7);g.fillStyle='#fff';g.beginPath();g.arc(p[0],p[1],2.4,0,TAU);g.fill()})}
+ else{g.save();g.translate(cx,cy);const s=m/200;g.scale(s,s);glow(0,0,95,'#5566ff',.25);g.lineWidth=2;g.strokeStyle='#cfd8ff';const box=(x,y,a,b,f)=>{g.fillStyle=f;g.fillRect(x,y,a,b);g.strokeRect(x,y,a,b)},circ=(x,y,R,f)=>{g.fillStyle=f;g.beginPath();g.arc(x,y,R,0,TAU);g.fill();g.stroke()},line=(a,b,c1,d)=>{g.beginPath();g.moveTo(a,b);g.lineTo(c1,d);g.stroke()};
+  if(v.shape==='station'){line(-100,0,100,0);for(const x of[-95,-70,50,75]){box(x,-55,20,48,'#274b91');box(x,7,20,48,'#274b91')}box(-35,-10,70,20,'#c9ced9');box(-10,-32,20,64,'#aab1c2')}
+  else if(v.shape==='tube'){g.rotate(-.35);box(-55,-24,110,48,'#b9c0cf');box(-30,-66,60,30,'#284c95');box(-30,36,60,30,'#284c95');line(0,-36,0,36);circ(55,0,24,'#10152c')}
+  else if(v.shape==='webb'){g.fillStyle='#b79bd8';g.beginPath();[[-95,35],[-20,20],[95,35],[20,60]].forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.closePath();g.fill();g.stroke();for(const[x,y]of[[0,-30],[-26,-15],[26,-15],[-26,-45],[26,-45],[0,0],[0,-60]]){g.fillStyle='#e8b93e';g.beginPath();for(let i=0;i<6;i++){const a=i*TAU/6;g.lineTo(x+Math.cos(a)*17,y+Math.sin(a)*17)}g.closePath();g.fill();g.stroke()}}
+  else if(v.shape==='voyager'){g.fillStyle='#d7dbe6';g.beginPath();g.ellipse(0,-20,52,22,-.2,0,TAU);g.fill();g.stroke();line(0,-20,6,-50);box(-18,2,36,26,'#a8893e');line(18,15,95,55);line(-18,15,-85,40);line(-18,5,-60,-65);box(-92,36,22,12,'#666e85')}
+  else if(v.shape==='rover'){box(-55,-10,100,28,'#c9ced9');box(-45,-22,75,12,'#30395c');line(25,-10,30,-55);box(18,-70,30,18,'#c9ced9');circ(40,-61,5,'#0b0f22');line(-55,8,-90,30);for(const x of[-55,-2,48]){line(x,18,x,42);circ(x,48,17,'#3b4157')}}
+  else{g.rotate(.5);g.fillStyle='#e7d9c3';g.beginPath();g.ellipse(0,-45,48,12,0,0,TAU);g.fill();g.stroke();box(-20,-28,40,55,'#b9c0cf');box(-70,-5,45,14,'#284c95');box(25,-5,45,14,'#284c95');line(0,27,0,70)}
+  g.restore()}
+ return c}
+
+'use strict';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem('cosmos.'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('cosmos.'+k,JSON.stringify(v));return true}catch(e){return false}}};
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cfg=Object.assign({theme:'dark',eco:(navigator.deviceMemory||8)<=2,motion:!reduced,simple:false},store.get('cfg',{}));
+let favs=store.get('favs',[]);if(!Array.isArray(favs))favs=[];
+const byId=Object.fromEntries(O.map(o=>[o.id,o])),misById=Object.fromEntries(MISSIONS.map(m=>[m.id,m]));
+const MOONS_OF={earth:['moon'],mars:['phobos','deimos'],jupiter:['io','europa','ganymede','callisto'],saturn:['enceladus','titan'],uranus:['titania','oberon'],neptune:['triton'],pluto:['charon']};
+const PLANETS=O.filter(o=>o.cat==='planet');
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),3200)}
+function saveCfg(){if(!store.set('cfg',cfg))toast('Браузер не разрешает сохранять настройки');applyCfg()}
+function applyCfg(){document.documentElement.dataset.theme=cfg.theme;document.documentElement.classList.toggle('eco',cfg.eco);document.documentElement.classList.toggle('still',!cfg.motion);$('meta[name=theme-color]').content=cfg.theme==='dark'?'#060818':'#eef1fb';$('#btnTheme').textContent=cfg.theme==='dark'?'☀':'☾';bg.build()}
+const isFav=id=>favs.includes(id);
+function toggleFav(id){favs=isFav(id)?favs.filter(f=>f!==id):[...favs,id];const ok=store.set('favs',favs);toast(!ok?'Не удалось сохранить: хранилище недоступно':isFav(id)?'Добавлено в избранное':'Удалено из избранного');
+ $$(`[data-fav="${id}"]`).forEach(b=>{b.classList.toggle('on',isFav(id));b.setAttribute('aria-pressed',isFav(id));b.textContent=b.dataset.long?(isFav(id)?'★ В избранном':'☆ В избранное'):(isFav(id)?'★':'☆')})}
+function fullscreen(){const d=document,el=d.documentElement;if(d.fullscreenElement||d.webkitFullscreenElement)(d.exitFullscreen||d.webkitExitFullscreen).call(d);else{const f=el.requestFullscreen||el.webkitRequestFullscreen;if(!f)return toast('Этот браузер не поддерживает полноэкранный режим');const p=f.call(el);if(p&&p.catch)p.catch(()=>toast('Браузер не разрешил полноэкранный режим'))}}
+function randomObject(){const cur=location.hash.split('/')[2];let o;do o=O[Math.random()*O.length|0];while(o.id===cur);location.hash='#/obj/'+o.id}
+/* Фон */
+const bg={c:null,stars:[],t:0,neb:null,
+ build(){const c=this.c=$('#sky'),d=Math.min(devicePixelRatio||1,cfg.eco?1:1.5);c.width=innerWidth*d;c.height=innerHeight*d;this.d=d;const r=rng('sky'),n=Math.min(cfg.eco?160:520,innerWidth*innerHeight/1300);this.stars=Array.from({length:n|0},()=>({x:r()*c.width,y:r()*c.height,s:(Math.pow(r(),4)*1.8+.4)*d,p:r()*TAU,f:.4+r()*1.8,col:['#fff','#bcd0ff','#ffe9c9','#d9c8ff'][r()*4|0]}));
+  const g=mkCanvas(500,300),x=g.getContext('2d');x.translate(250,150);for(let i=0;i<3200;i++){const t=Math.pow(r(),.75),a=t*8+(i%2)*Math.PI+(r()-.5)*(1.1-t*.5),R=t*220;x.globalAlpha=(1-t)*.8+.12;x.fillStyle=r()<.1?'#ff9fd0':r()<.55?'#9db1ff':'#fff';x.fillRect(Math.cos(a)*R+(r()-.5)*9,Math.sin(a)*R+(r()-.5)*9,1.5,1.5)}x.globalAlpha=1;const q=x.createRadialGradient(0,0,0,0,0,75);q.addColorStop(0,'rgba(255,236,205,.95)');q.addColorStop(.35,'rgba(190,150,255,.35)');q.addColorStop(1,'rgba(90,80,220,0)');x.fillStyle=q;x.fillRect(-80,-80,160,160);this.gal=g;this.draw(0)},
+ draw(dt){this.t+=dt;const c=this.c,g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);if(cfg.theme!=='dark')return;
+  for(const s of this.stars){g.globalAlpha=.45+.5*Math.sin(s.p+this.t*s.f);g.fillStyle=s.col;g.beginPath();g.arc(s.x,s.y,s.s/2,0,TAU);g.fill()}g.globalAlpha=1;
+  if(route0==='home'){const w=Math.min(c.width*1.15,900*this.d);g.save();g.translate(c.width*.68,c.height*.2);g.rotate(-.35);g.scale(1,.5);g.rotate(this.t*.025);g.globalAlpha=.75;g.drawImage(this.gal,-w/2,-w*.3,w,w*.6);g.restore();g.globalAlpha=1}}};
+/* Общий цикл анимации */
+let ticker=null,cleanup=[],last=0,acc=0,route0='home',bgAcc=0;
+function loop(now){requestAnimationFrame(loop);const dt=Math.min(.1,(now-last)/1000||0);last=now;if(document.hidden)return;acc+=dt;if(cfg.eco&&acc<1/31)return;
+ if(ticker)try{ticker(acc)}catch(e){console.error(e);ticker=null}
+ if(route0==='home'&&cfg.motion){bgAcc+=acc;if(bgAcc>1/30){bg.draw(bgAcc);bgAcc=0}}acc=0}
+/* Миниатюры с ленивой отрисовкой */
+const thumbs=new Map();
+function paint(el){const o=byId[el.dataset.thumb],big=el.dataset.big,w=big?720:320,h=big?440:200,k=o.id+w;if(!thumbs.has(k))thumbs.set(k,thumb(o,w,h).toDataURL('image/jpeg',.86));el.innerHTML=`<img src="${thumbs.get(k)}" alt="Художественная визуализация: ${esc(o.name)}" width="${w}" height="${h}">`}
+const queue=[];let busy=false;
+function pump(){if(!queue.length){busy=false;return}busy=true;const e=queue.shift();if(e.isConnected)paint(e);setTimeout(pump,12)}
+const io=window.IntersectionObserver?new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);queue.push(e.target)}});if(!busy)pump()},{rootMargin:'200px'}):null;
+function lazy(root){$$('[data-thumb]',root).forEach(e=>{if(io)io.observe(e);else{queue.push(e)}});if(!io&&!busy)pump()}
+const card=o=>`<article class="card"><a href="#/obj/${o.id}"><div class="pic" data-thumb="${o.id}"></div><div class="body"><small>${esc(o.type)}</small><h3>${esc(o.name)}</h3></div></a><button class="fav ${isFav(o.id)?'on':''}" data-fav="${o.id}" aria-pressed="${isFav(o.id)}" aria-label="Избранное: ${esc(o.name)}">${isFav(o.id)?'★':'☆'}</button></article>`;
+const grid=list=>`<div class="grid">${list.map(card).join('')}</div>`;
+const plural=n=>n+' '+(n%10===1&&n%100!==11?'объект':n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?'объекта':'объектов');
+const head=(t,s)=>`<header class="head"><h1 tabindex="-1">${t}</h1>${s?`<p>${s}</p>`:''}</header>`;
+/* Поиск */
+const norm=s=>s.toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9*]+/g,' ').trim();
+const INDEX=[...O.map(o=>({href:'#/obj/'+o.id,name:o.name,cat:o.cat,catName:CATS[o.cat][0],type:o.type,n:norm(o.name),a:norm(o.en+' '+o.id),x:norm(CATS[o.cat][0]+' '+o.type)})),
+ ...MISSIONS.map(m=>({href:'#/mission/'+m.id,name:m.name,cat:'mission',catName:'Миссии',type:'Космическая миссия',n:norm(m.name),a:norm(m.obj),x:'миссии космическая миссия'}))];
+function search(q,cat,type){const t=norm(q||'');return INDEX.filter(i=>(!cat||i.cat===cat)&&(!type||i.type===type)).map(i=>{if(!t)return[1,i];let s=0;if(i.n.startsWith(t))s=100;else if(i.n.includes(t))s=80;else if(i.a.includes(t))s=60;else if(t.split(' ').every(w=>(i.n+' '+i.a+' '+i.x).includes(w)))s=30;return[s,i]}).filter(p=>p[0]).sort((a,b)=>b[0]-a[0]).map(p=>p[1])}
+const searchBox=()=>`<form class="search" role="search"><span aria-hidden="true">⌕</span><input type="search" placeholder="Планета, звезда, миссия…" aria-label="Поиск космических объектов" autocomplete="off" enterkeyhint="search"><button type="submit">Найти</button><div class="sugg" hidden></div></form>`;
+function bindSearch(root){const f=$('.search',root);if(!f)return;const i=$('input',f),s=$('.sugg',f);
+ const upd=()=>{if(!i.value.trim()){s.hidden=true;return}const r=search(i.value).slice(0,6);s.innerHTML=r.length?r.map(x=>`<a href="${x.href}"><b>${esc(x.name)}</b><small>${esc(x.catName)} · ${esc(x.type)}</small></a>`).join(''):'<p>Ничего не найдено. Попробуйте другое название.</p>';s.hidden=false};
+ i.addEventListener('input',upd);i.addEventListener('focus',upd);i.addEventListener('keydown',e=>{if(e.key==='Escape')s.hidden=true});
+ f.addEventListener('focusout',e=>{if(!f.contains(e.relatedTarget))setTimeout(()=>{if(!f.contains(document.activeElement))s.hidden=true},200)});
+ f.addEventListener('submit',e=>{e.preventDefault();s.hidden=true;i.blur();const h='#/search/'+encodeURIComponent(i.value.trim());if(location.hash===h)render();else location.hash=h})}
+/* Страницы */
+const views={};
+views.home=v=>{const day=O[Math.floor(Date.now()/864e5)%O.length];
+ v.innerHTML=`<section class="hero"><div class="orb" aria-hidden="true"><i></i><i></i><b></b></div><h1 class="logo" tabindex="-1">COSMOS<span>EXPLORER</span></h1><p class="lead">Интерактивная энциклопедия Вселенной: от Меркурия до далёких галактик</p><a class="btn primary big" href="#/map">Исследовать Вселенную →</a>${searchBox()}
+ <div class="stats"><a href="#/catalog"><b data-count="${O.length}">0</b><span>объектов в каталоге</span></a><a href="#/catalog"><b data-count="${Object.keys(CATS).length}">0</b><span>категорий</span></a><a href="#/missions"><b data-count="${MISSIONS.length}">0</b><span>миссий</span></a></div></section>
+ <section class="tiles">${[['#/map','☉','Солнечная система','Карта с орбитами'],['#/earth','🌍','Глобус Земли','Страны и слои'],['#/missions','🚀','Миссии','История открытий'],['#/compare','⚖','Сравнение','Две планеты рядом'],['#/facts','💡','Факты','Вопросы и расчёты'],['random','🎲','Случайный объект','Удивите меня']].map(t=>t[0]==='random'?`<button class="tile" data-act="random"><i>${t[1]}</i><b>${t[2]}</b><small>${t[3]}</small></button>`:`<a class="tile" href="${t[0]}"><i>${t[1]}</i><b>${t[2]}</b><small>${t[3]}</small></a>`).join('')}</section>
+ <h2>Объект дня</h2><div class="grid one">${card(day)}</div>
+ <h2>Звёзды, галактики и туманности</h2>${grid(['sun','sirius','betelgeuse','polaris','vega','proxima','milkyway','andromeda','orion','pillars'].map(i=>byId[i]))}`;
+ $$('[data-count]',v).forEach(e=>{const n=+e.dataset.count;if(!cfg.motion){e.textContent=n;return}const t0=performance.now(),s=t=>{const k=clamp((t-t0)/900,0,1);e.textContent=Math.round(n*(1-(1-k)**3));if(k<1&&e.isConnected)requestAnimationFrame(s)};requestAnimationFrame(s)})};
+views.catalog=(v,cat)=>{if(!CATS[cat])cat='';const list=cat?O.filter(o=>o.cat===cat):O;
+ v.innerHTML=head('Энциклопедия',`${plural(list.length)}${cat?' в категории «'+CATS[cat][0]+'»':' в каталоге'}. Изображения — художественные визуализации, не фотографии.`)+`<nav class="chips" aria-label="Категории"><a class="chip ${cat?'':'on'}" href="#/catalog">Все</a>${Object.entries(CATS).map(([k,c])=>`<a class="chip ${cat===k?'on':''}" href="#/catalog/${k}">${c[1]} ${c[0]}</a>`).join('')}</nav>`+(cat?grid(list):Object.keys(CATS).map(k=>`<h2>${CATS[k][0]}</h2>${grid(O.filter(o=>o.cat===k))}`).join(''));
+ const on=$('.chip.on',v);if(on)on.parentNode.scrollLeft=on.offsetLeft-60};
+views.search=(v,q)=>{try{q=decodeURIComponent(q||'')}catch(e){q=''}
+ const types=[...new Set(INDEX.map(i=>i.type))].sort((a,b)=>a.localeCompare(b,'ru'));
+ v.innerHTML=head('Поиск','По названию, категории и типу объекта')+searchBox()+`<div class="filters"><label>Категория<select id="fc"><option value="">Все</option>${Object.entries(CATS).map(([k,c])=>`<option value="${k}">${c[0]}</option>`).join('')}<option value="mission">Миссии</option></select></label><label>Тип<select id="ft"><option value="">Все</option>${types.map(t=>`<option>${esc(t)}</option>`).join('')}</select></label></div><div id="res" aria-live="polite"></div>`;
+ const i=$('.search input',v);i.value=q;
+ const upd=()=>{const r=search(i.value,$('#fc').value,$('#ft').value);$('#res').innerHTML=`<p class="muted">Найдено: ${r.length}</p>`+(r.length?`<div class="list">${r.map(x=>`<a class="row" href="${x.href}"><b>${esc(x.name)}</b><small>${esc(x.catName)} · ${esc(x.type)}</small></a>`).join('')}</div>`:'<div class="panel">Ничего не найдено. Измените запрос или сбросьте фильтры. <button class="btn" id="rst">Сбросить</button></div>');const b=$('#rst');if(b)b.onclick=()=>{i.value='';$('#fc').value='';$('#ft').value='';upd()}};
+ i.addEventListener('input',upd);$('#fc').onchange=upd;$('#ft').onchange=upd;upd()};
+function viewerSpec(o){const w=cfg.eco?512:1024,v=o.viz;return{tex:planetTexture(o,w),eco:cfg.eco,forceSimple:cfg.simple,atmo:v.atmo,ring:v.rings,tilt:o.tilt||0,retro:o.rot<0,auto:cfg.motion,emissive:v.k==='star'?v.c:null,dist:v.rings===1?7:MOONS_OF[o.id]?6.2:3.9,
+ moons:(MOONS_OF[o.id]||[]).map((id,i,a)=>{const m=byId[id],base=v.rings===1?2.7:1.75;return{name:m.name,tex:planetTexture(m,256),r:o.id==='pluto'?.45:id==='moon'?.27:.09+(a.length<3?.03:0),d:base+i*.5+(id==='moon'?.5:0),speed:.45/(1+i*.65),color:m.viz.c[1]}}),onLost:()=>toast('Графический контекст потерян — откройте страницу заново или включите упрощённый режим')}}
+function mountViewer(box,spec){const vw=Viewer(box,spec);ticker=dt=>vw.frame(dt);cleanup.push(()=>vw.destroy());return vw}
+const ctrl=(extra='')=>`<div class="controls"><button class="btn" data-v="play"></button><button class="btn" data-v="in" aria-label="Приблизить">＋</button><button class="btn" data-v="out" aria-label="Отдалить">－</button><button class="btn" data-v="reset">Сброс</button>${extra}</div>`;
+function bindCtrl(root,vw){const upd=()=>{const p=$('[data-v=play]',root);p.textContent=vw.auto?'❚❚ Пауза':'▶ Вращать';$$('[data-v=light]',root).forEach(b=>b.setAttribute('aria-pressed',vw.lit));$$('[data-v=moons]',root).forEach(b=>b.setAttribute('aria-pressed',vw.moonsOn))};
+ $$('[data-v]',root).forEach(b=>b.onclick=()=>{const a=b.dataset.v;if(a==='play')vw.auto=!vw.auto;if(a==='in')vw.zoom(1.3);if(a==='out')vw.zoom(1/1.3);if(a==='reset')vw.reset();if(a==='light')vw.lit=!vw.lit;if(a==='moons')vw.moonsOn=!vw.moonsOn;vw.redraw();upd()});upd()}
+views.obj=(v,id)=>{const o=byId[id];if(!o)return views.missing(v);const three=['planet','dwarf','moon','star'].includes(o.cat),same=O.filter(x=>x.cat===o.cat),k=same.indexOf(o),prev=same[(k-1+same.length)%same.length],next=same[(k+1)%same.length],mis=MISSIONS.filter(m=>m.obj===id),moons=MOONS_OF[id];
+ const extra=[];if(o.period)extra.push(['Период обращения вокруг Солнца',o.period<1000?Math.round(o.period)+' земных суток':(o.period/365.25).toFixed(o.period<5000?1:0)+' земных лет']);if(o.cat==='planet'||o.cat==='dwarf'){extra.push(['Период вращения',o.rot?(Math.abs(o.rot)>72?(Math.abs(o.rot)/24).toFixed(1)+' сут.':Math.abs(o.rot)+' ч')+(o.rot<0?' (обратное)':''):'Неизвестно / не указано']);extra.push(['Ускорение свободного падения',o.g?o.g+' м/с²':'Неизвестно / не указано'])}
+ v.innerHTML=`<nav class="crumbs"><a href="#/catalog/${o.cat}">← ${CATS[o.cat][0]}</a></nav>${head(esc(o.name),esc(o.type))}
+ ${three?`<div class="stage" id="stage"></div>${ctrl(`${o.cat!=='star'?'<button class="btn" data-v="light">Освещение</button>':''}${moons?'<button class="btn" data-v="moons">Спутники</button>':''}`)}<p class="note" id="mode"></p>`:`<div class="pic big" data-thumb="${o.id}" data-big="1"></div><p class="note">${o.cat==='constellation'?'Взаимное расположение основных звёзд по приближённым координатам; линии — условные.':'Художественная визуализация, не фотография.'}</p>`}
+ <div class="actions"><button class="btn primary ${isFav(id)?'on':''}" data-fav="${id}" data-long="1" aria-pressed="${isFav(id)}">${isFav(id)?'★ В избранном':'☆ В избранное'}</button>${o.cat==='planet'||o.cat==='dwarf'?`<a class="btn" href="#/compare/${id}">⚖ Сравнить</a>`:''}${id==='earth'?'<a class="btn" href="#/earth">🌍 Глобус</a>':''}${PLANETS.includes(o)?`<a class="btn" href="#/map/${id}">На карте</a>`:''}</div>
+ <div class="panel"><h2>Описание</h2><p>${esc(o.desc)}</p></div>
+ <dl class="params">${[[o.cat==='constellation'?'Размер (площадь)':'Размер',o.size],['Масса',o.mass],['Расстояние',o.dist],['Температура',o.temp],...extra].map(p=>`<div><dt>${p[0]}</dt><dd>${esc(p[1])}</dd></div>`).join('')}</dl>
+ <div class="panel"><h2>Интересные факты</h2><ul>${o.facts.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div>
+ ${moons?`<h2>Крупные спутники</h2>${grid(moons.map(i=>byId[i]))}`:''}${mis.length?`<h2>Миссия</h2><div class="list">${mis.map(m=>`<a class="row" href="#/mission/${m.id}"><b>${m.name}</b><small>История, цели и результаты</small></a>`).join('')}</div>`:''}
+ <nav class="pager"><a class="btn" href="#/obj/${prev.id}">← ${esc(prev.name)}</a><a class="btn" href="#/obj/${next.id}">${esc(next.name)} →</a></nav>`;
+ if(three){const vw=mountViewer($('#stage'),viewerSpec(o));bindCtrl(v,vw);if(id==='earth'&&!geoData)loadGeo().then(d=>{if(d&&!vw.dead)vw.setTexture(planetTexture(o,cfg.eco?512:1024))});$('#mode').textContent=(vw.simple?'Упрощённый режим (Canvas 2D). ':'')+'Вращайте пальцем, масштаб — двумя. Текстуры созданы программно и стилизованы'+(o.id==='haumea'?', вытянутая форма не показана':'')+(moons?'; размеры и расстояния спутников условные.':'.')}};
+/* Карта Солнечной системы */
+const mapState={mode:'scheme',labels:true,orbits:true,speed:cfg.motion?5:0,days:null};
+const todayDays=()=>(Date.now()-Date.UTC(2000,0,1,12))/864e5;
+views.map=(v,focus)=>{const S=mapState;if(S.days===null)S.days=todayDays();
+ v.innerHTML=head('Солнечная система')+`<div class="seg" role="group" aria-label="Режим карты"><button data-mode="scheme">Условная схема</button><button data-mode="scale">Расстояния в масштабе</button></div>
+ <div class="stage map" id="mapbox"><canvas id="mapc" tabindex="0" aria-label="Карта Солнечной системы"></canvas><div class="date" id="mdate"></div><div class="zoom"><button class="btn" id="zin" aria-label="Приблизить">＋</button><button class="btn" id="zout" aria-label="Отдалить">－</button><button class="btn" id="zfit" aria-label="Показать всю систему">⤢</button></div><div class="pick" id="pick" hidden></div></div>
+ <p class="note" id="mnote"></p><div class="controls"><label class="speed">Скорость<select id="spd"><option value="0">Пауза</option><option value="1">1 сутки/с</option><option value="5">5 суток/с</option><option value="30">30 суток/с</option><option value="365">1 год/с</option></select></label><button class="btn" id="today">Сегодня</button><button class="btn" id="lbl">Названия</button><button class="btn" id="orb">Орбиты</button></div>
+ <h2>Перейти к объекту</h2><nav class="chips">${['sun',...PLANETS.map(p=>p.id)].map(i=>`<button class="chip" data-focus="${i}">${byId[i].name}</button>`).join('')}</nav>`;
+ const cv=$('#mapc'),g=cv.getContext('2d'),box=$('#mapbox');let W=0,H=0,z=1,ox=0,oy=0,sel=null,follow=false,pos={},d=1,t=0;
+ const base=()=>Math.min(W,H)/2-30;
+ const orbitR=(p,i)=>S.mode==='scheme'?base()*(.17+i*.83/7):base()*p.au/30.07;
+ const world=(p,i)=>{const a=(p.L0+360/p.period*S.days)*D2R,R=orbitR(p,i);return[Math.cos(a)*R,-Math.sin(a)*R]};
+ function note(){$('#mnote').textContent=(S.mode==='scheme'?'Условная схема: расстояния между орбитами и размеры кружков НЕ соответствуют реальным.':'Средние радиусы орбит — в едином масштабе. Размеры Солнца и планет увеличены условно. Приблизьте или выберите внутреннюю планету.')+' Орбиты упрощены до окружностей, положения приблизительные.';$$('[data-mode]',v).forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===S.mode));$('#lbl').setAttribute('aria-pressed',S.labels);$('#orb').setAttribute('aria-pressed',S.orbits)}
+ function select(id){sel=id;const p=$('#pick'),o=byId[id];p.hidden=!o;if(o)p.innerHTML=`<div><b>${o.name}</b><small>${esc(o.dist)}</small></div><a class="btn primary" href="#/obj/${id}">Открыть</a><button class="btn" aria-label="Закрыть">✕</button>`,$('button',p).onclick=()=>{p.hidden=true;sel=null;follow=false}}
+ function focusOn(id){select(id);follow=true;const i=PLANETS.findIndex(p=>p.id===id);if(S.mode==='scale')z=i<0?18:clamp(.55*30.07/PLANETS[i].au,1,60);else z=i<0?2.2:clamp(.75/(.17+i*.83/7),1,3.2)}
+ const fit=()=>{z=1;ox=oy=0;follow=false};
+ function zoom(f,x,y){const nz=clamp(z*f,.6,80),k=nz/z;if(!follow&&x!==undefined){ox=x-W/2-(x-W/2-ox)*k;oy=y-H/2-(y-H/2-oy)*k}else{ox*=k;oy*=k}z=nz}
+ gestures(cv,{pan2:true,drag:(x,y)=>{follow=false;ox+=x;oy+=y},zoom,tap:(x,y)=>{let best=null,bd=26;for(const id in pos){const q=Math.hypot(pos[id][0]-x,pos[id][1]-y);if(q<bd){bd=q;best=id}}if(best)select(best);else{select(null);follow=false}}});
+ const stars=Array.from({length:cfg.eco?60:160},(_,i)=>{const r=rng('m'+i);return[r(),r(),r()]});
+ ticker=dt=>{S.days+=S.speed*dt;t+=dt;const r=box.getBoundingClientRect();d=Math.min(devicePixelRatio||1,cfg.eco?1:2);if(r.width!==W||r.height!==H||cv.width!==Math.round(r.width*d)){W=r.width;H=r.height;cv.width=Math.round(W*d);cv.height=Math.round(H*d)}
+  if(follow&&sel){const i=PLANETS.findIndex(p=>p.id===sel),w=i<0?[0,0]:world(PLANETS[i],i);ox=-w[0]*z;oy=-w[1]*z}
+  g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,H);for(const s of stars){g.fillStyle=`rgba(200,215,255,${.2+s[2]*.5})`;g.fillRect(s[0]*W,s[1]*H,1.3,1.3)}
+  const cx=W/2+ox,cy=H/2+oy;pos={sun:[cx,cy]};
+  if(S.orbits)PLANETS.forEach((p,i)=>{g.strokeStyle=sel===p.id?'rgba(150,180,255,.9)':'rgba(120,140,220,.32)';g.lineWidth=sel===p.id?1.6:1;g.beginPath();g.arc(cx,cy,orbitR(p,i)*z,0,TAU);g.stroke()});
+  const sr=S.mode==='scheme'?clamp(11*Math.sqrt(z),9,24):clamp(1.5*Math.sqrt(z),2.5,9);const q=g.createRadialGradient(cx,cy,0,cx,cy,sr*3);q.addColorStop(0,'#fff6c9');q.addColorStop(.33,'#ffb52e');q.addColorStop(1,'rgba(255,130,20,0)');g.fillStyle=q;g.beginPath();g.arc(cx,cy,sr*3,0,TAU);g.fill();
+  const used=[];const text=(s,x,y)=>{g.font='12px system-ui,sans-serif';const w=g.measureText(s).width;if(used.some(u=>Math.abs(u[0]-x)<(u[2]+w)/2&&Math.abs(u[1]-y)<13))return;used.push([x,y,w]);g.textAlign='center';g.fillStyle='#e7ecff';g.fillText(s,x,y)};
+  PLANETS.forEach((p,i)=>{const w=world(p,i),x=cx+w[0]*z,y=cy+w[1]*z,pr=S.mode==='scheme'?clamp((2+Math.pow(p.d/4879,.5)*1.8)*Math.sqrt(z),4,26):clamp(2.2*Math.pow(z,.3),2.2,7);pos[p.id]=[x,y];if(x<-40||y<-40||x>W+40||y>H+40)return;const c=p.viz.k==='earth'?'#4aa3ff':p.viz.c[1];const gr=g.createRadialGradient(x-pr*.4,y-pr*.4,0,x,y,pr);gr.addColorStop(0,'#fff');gr.addColorStop(.35,c);gr.addColorStop(1,'#141830');g.fillStyle=gr;g.beginPath();g.arc(x,y,pr,0,TAU);g.fill();
+   if(p.id==='saturn'){g.strokeStyle='#d9c08c';g.lineWidth=1.5;g.beginPath();g.ellipse(x,y,pr*1.9,pr*.6,-.35,0,TAU);g.stroke()}if(sel===p.id){g.strokeStyle='#8fb3ff';g.lineWidth=2;g.beginPath();g.arc(x,y,pr+7,0,TAU);g.stroke()}});
+  if(S.labels){const order=[...PLANETS].reverse().sort((a,b)=>(b.id===sel)-(a.id===sel));order.forEach(p=>text(p.name,pos[p.id][0],pos[p.id][1]-14-(S.mode==='scheme'?Math.sqrt(z)*3:0)));text('Солнце',cx,cy+sr+18)}
+  if(S.mode==='scale'){const ppu=base()*z/30.07;let au=[.1,.2,.5,1,2,5,10,20].find(a=>a*ppu>=50)||20;g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.moveTo(12,H-14);g.lineTo(12+au*ppu,H-14);g.stroke();g.textAlign='left';g.fillStyle='#fff';g.fillText(String(au).replace('.',',')+' а. е.',12,H-22)}
+  const dt2=new Date(Date.UTC(2000,0,1,12)+S.days*864e5);$('#mdate').textContent=isNaN(dt2)?'':dt2.toLocaleDateString('ru-RU',{timeZone:'UTC'})};
+ $$('[data-mode]',v).forEach(b=>b.onclick=()=>{S.mode=b.dataset.mode;fit();if(sel)focusOn(sel);note()});
+ $('#zin').onclick=()=>zoom(1.4,W/2,H/2);$('#zout').onclick=()=>zoom(1/1.4,W/2,H/2);$('#zfit').onclick=()=>{fit();select(null)};
+ $('#spd').value=S.speed;$('#spd').onchange=e=>S.speed=+e.target.value;$('#today').onclick=()=>{S.days=todayDays();S.speed=0;$('#spd').value=0};
+ $('#lbl').onclick=()=>{S.labels=!S.labels;note()};$('#orb').onclick=()=>{S.orbits=!S.orbits;note()};
+ $$('[data-focus]',v).forEach(b=>b.onclick=()=>{focusOn(b.dataset.focus);box.scrollIntoView({behavior:cfg.motion?'smooth':'auto',block:'center'})});
+ note();ticker(0);if(byId[focus])focusOn(focus)};
+/* Земля */
+const GEO_URLS=['https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@v5.1.2/geojson/ne_110m_admin_0_countries.geojson','https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_110m_admin_0_countries.geojson'];
+let geoData=null,geoPromise=null;
+function parseGeo(j){return j.features.map((f,i)=>{const p=f.properties,gm=f.geometry,polys=gm.type==='Polygon'?[gm.coordinates]:gm.coordinates,code=p.ISO_A2_EH&&p.ISO_A2_EH!=='-99'?p.ISO_A2_EH:(p.ADM0_A3||'f'+i);return{iso:code,name:p.NAME_RU||p.NAME,pop:p.POP_EST,year:p.POP_YEAR,cont:p.CONTINENT,rings:polys.flat().map(r=>r.map(q=>[Math.round(q[0]*100)/100,Math.round(q[1]*100)/100]))}})}
+function loadGeo(){if(geoData)return Promise.resolve(geoData);const c=store.get('geo',null);if(Array.isArray(c)&&c.length)return Promise.resolve(geoData=c);
+ if(!geoPromise)geoPromise=(async()=>{for(const u of GEO_URLS){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),12000);try{const r=await fetch(u,{signal:ac.signal});if(!r.ok)throw new Error(r.status);geoData=parseGeo(await r.json());store.set('geo',geoData);return geoData}catch(e){console.warn('Карта стран недоступна:',u,String(e))}finally{clearTimeout(tm)}}geoPromise=null;return null})();return geoPromise}
+function inRing(x,y,r){let c=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const a=r[i],b=r[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
+const countryAt=(lat,lon)=>geoData&&geoData.find(f=>f.rings.reduce((c,r)=>c!==inRing(lon,lat,r),false));
+function mainCentre(f){const r=f.rings.reduce((a,b)=>b.length>a.length?b:a);const xs=r.map(p=>p[0]),ys=r.map(p=>p[1]);return[(Math.min(...ys)+Math.max(...ys))/2,(Math.min(...xs)+Math.max(...xs))/2]}
+const earthLayers={borders:true,grid:false,lines:false,clouds:false,continents:true,oceans:true,capitals:false,points:false};
+views.earth=v=>{const L=earthLayers,names={borders:'Границы',continents:'Материки',oceans:'Океаны',capitals:'Столицы',points:'Объекты природы и космодромы',grid:'Сетка 30°',lines:'Экватор, тропики, полярные круги',clouds:'Облака (условные)'};
+ v.innerHTML=head('Глобус Земли','Вращайте пальцем, приближайте двумя, коснитесь страны')+`<div class="stage" id="globe"></div>${ctrl('<button class="btn" data-v="light">День и тень</button>')}<p class="note" id="gstat">Загружаю контуры стран…</p>
+ <label class="field">Выбрать страну<select id="cs"><option value="">—</option></select></label><div class="panel" id="cinfo" aria-live="polite">Коснитесь точки на глобусе или выберите страну из списка.</div>
+ <h2>Слои</h2><div class="chips wrap">${Object.keys(names).map(k=>`<button class="chip" data-layer="${k}">${names[k]}</button>`).join('')}</div>
+ <h2>Перелёт</h2><div class="chips wrap">${[...GEO_LABELS.continents,...GEO_LABELS.oceans].map(c=>`<button class="chip" data-fly="${c[1]},${c[2]}">${c[0]}</button>`).join('')}</div>
+ <h2>О планете</h2><dl class="params">${[['Экваториальный диаметр','12 756 км'],['Площадь поверхности','около 510 млн км²'],['Вода','около 71 % поверхности'],['Самая высокая вершина над уровнем моря','Эверест, 8 849 м'],['Глубочайшее место океана','Марианская впадина, около 10 900 м'],['Возраст','около 4,54 млрд лет']].map(p=>`<div><dt>${p[0]}</dt><dd>${p[1]}</dd></div>`).join('')}</dl><a class="btn" href="#/obj/earth">Карточка Земли с Луной →</a>`;
+ const tex=mkCanvas(cfg.eco?1024:2048,cfg.eco?512:1024);let sel=null,fly=null,alive=true;cleanup.push(()=>alive=false);
+ const vw=mountViewer($('#globe'),{tex:(drawEarth(tex,geoData,L,sel),tex),eco:cfg.eco,forceSimple:cfg.simple,atmo:'#5aa9ff',yaw:-68*D2R,pitch:35*D2R,dist:3.9,minDist:1.35,maxDist:7,auto:false,spinSpeed:.08,
+  overlay:put=>{const near=vw.dist<2.6;if(L.continents)GEO_LABELS.continents.forEach(c=>put(c[1],c[2],c[0],'#fff'));if(L.oceans)GEO_LABELS.oceans.forEach(c=>put(c[1],c[2],c[0],'#a9dcff'));if(L.capitals)COUNTRIES.forEach((c,i)=>{if(near||i<16)put(c.lat,c.lon,c.cap,'#ffe28a',true)});if(L.points)GEO_LABELS.points.forEach(c=>put(c[1],c[2],c[0],'#ffb3a1',true))},
+  onTap:p=>{if(!p)return;const f=countryAt(p.lat,p.lon);if(f)choose(f.iso,false);else{let sea=!geoData&&!LAND_SIMPLE.some(r=>inRing(p.lon,p.lat,r));choose(null);$('#cinfo').innerHTML=`<b>Координаты: ${fmt(p)}</b><p>${geoData?'Здесь нет страны из набора данных (океан, море или малая территория).':sea?'Вероятно, океан или море (по упрощённым контурам).':'Суша. Без загруженной карты страна по касанию не определяется — выберите её из списка.'}</p>`}}});
+ vw.lit=false;bindCtrl(v,vw);
+ const fmt=p=>`${Math.abs(p.lat).toFixed(1)}° ${p.lat<0?'ю. ш.':'с. ш.'}, ${Math.abs(p.lon).toFixed(1)}° ${p.lon<0?'з. д.':'в. д.'}`;
+ const redraw=()=>{drawEarth(tex,geoData,L,sel);vw.setTexture(tex)};
+ const flyTo=(lat,lon)=>{vw.auto=false;$('[data-v=play]',v).textContent='▶ Вращать';let y=-lon*D2R-vw.spin;y+=Math.round((vw.yaw-y)/TAU)*TAU;fly={y,p:clamp(lat*D2R,-1.4,1.4)};if(!cfg.motion){vw.yaw=fly.y;vw.pitch=fly.p;fly=null}};
+ ticker=dt=>{if(fly){const k=Math.min(1,dt*6);vw.yaw+=(fly.y-vw.yaw)*k;vw.pitch+=(fly.p-vw.pitch)*k;if(Math.abs(fly.y-vw.yaw)+Math.abs(fly.p-vw.pitch)<.004)fly=null}vw.frame(dt)};
+ $('#globe').addEventListener('pointerdown',()=>fly=null);
+ function choose(iso,move){sel=iso;$('#cs').value=iso||'';redraw();if(!iso)return;const f=geoData&&geoData.find(q=>q.iso===iso),c=COUNTRIES.find(q=>q.iso===iso),name=c?c.name:f.name,rows=[];
+  if(c){rows.push(['Столица',c.cap]);rows.push(['Площадь',c.area?'около '+c.area.toLocaleString('ru-RU')+' тыс. км²':'не указана'])}else rows.push(['Столица и площадь','нет в краткой справке сайта']);
+  if(f){if(f.pop)rows.push(['Население (оценка Natural Earth'+(f.year?', '+f.year:'')+')',Math.round(f.pop).toLocaleString('ru-RU')]);const cn={Asia:'Азия',Europe:'Европа',Africa:'Африка','North America':'Северная Америка','South America':'Южная Америка',Oceania:'Океания',Antarctica:'Антарктида'}[f.cont];if(cn)rows.push(['Часть света',cn])}
+  $('#cinfo').innerHTML=`<h3>${esc(name)}</h3><dl class="params">${rows.map(r=>`<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl>`;
+  if(move!==false){const p=c?[c.lat,c.lon]:mainCentre(f);flyTo(p[0],p[1])}}
+ function fill(){const list=geoData?geoData.map(f=>{const c=COUNTRIES.find(q=>q.iso===f.iso);return[f.iso,c?c.name:f.name]}):COUNTRIES.map(c=>[c.iso,c.name]);$('#cs').innerHTML='<option value="">—</option>'+list.sort((a,b)=>a[1].localeCompare(b[1],'ru')).map(c=>`<option value="${esc(c[0])}">${esc(c[1])}</option>`).join('');$('#cs').value=sel||''}
+ $('#cs').onchange=e=>{if(e.target.value)choose(e.target.value);else{choose(null);$('#cinfo').textContent='Выберите страну.'}};
+ const chips=()=>$$('[data-layer]',v).forEach(b=>b.setAttribute('aria-pressed',L[b.dataset.layer]));
+ $$('[data-layer]',v).forEach(b=>b.onclick=()=>{const k=b.dataset.layer;L[k]=!L[k];chips();if(['borders','grid','lines','clouds'].includes(k))redraw();vw.redraw();if(k==='borders'&&!geoData)toast('Границы доступны только после загрузки карты стран')});
+ $$('[data-fly]',v).forEach(b=>b.onclick=()=>{const[a,o]=b.dataset.fly.split(',').map(Number);flyTo(a,o);$('#globe').scrollIntoView({behavior:cfg.motion?'smooth':'auto',block:'center'})});
+ chips();fill();
+ function status(){const s=$('#gstat');if(geoData)s.textContent=(vw.simple?'Упрощённая графика. ':'')+'Контуры и границы: Natural Earth, масштаб 1:110 млн (мелкие государства могут отсутствовать; статус некоторых границ спорен).';else{s.innerHTML='Упрощённый режим: карта стран не загрузилась, материки показаны схематично. <button class="btn" id="retry">Повторить загрузку</button>';$('#retry').onclick=()=>{s.textContent='Загружаю контуры стран…';go()}}}
+ function go(){loadGeo().then(()=>{if(!alive)return;redraw();fill();status()})}go()};
+/* Миссии */
+views.missions=v=>{v.innerHTML=head('Космические миссии',`Статусы указаны по состоянию на ${STATUS_DATE} и могли измениться`)+`<div class="grid">${MISSIONS.map(m=>`<article class="card"><a href="#/mission/${m.id}"><div class="pic" data-thumb="${m.obj==='moon'?'moon':m.obj}"></div><div class="body"><small>Старт: ${m.date}</small><h3>${m.name}</h3><p>${esc(m.goal)}</p></div></a></article>`).join('')}</div>`};
+views.mission=(v,id)=>{const m=misById[id];if(!m)return views.missing(v);const o=byId[m.obj],fid='m:'+id;
+ v.innerHTML=`<nav class="crumbs"><a href="#/missions">← Все миссии</a></nav>${head(m.name,'Старт: '+m.date)}<div class="pic big" data-thumb="${m.obj}" data-big="1"></div><p class="note">Художественная визуализация.</p>
+ <div class="actions"><button class="btn primary ${isFav(fid)?'on':''}" data-fav="${fid}" data-long="1" aria-pressed="${isFav(fid)}">${isFav(fid)?'★ В избранном':'☆ В избранное'}</button><a class="btn" href="#/obj/${m.obj}">${o.cat==='craft'?'Об аппарате':'О Луне'}</a></div>
+ <div class="panel"><h2>Статус</h2><p>${esc(m.status)}.</p><small class="muted">На ${STATUS_DATE}</small></div><div class="panel"><h2>Цель</h2><p>${esc(m.goal)}</p></div><div class="panel"><h2>История</h2><ol class="time">${m.history.map(h=>`<li><b>${h[0]}</b><span>${esc(h[1])}</span></li>`).join('')}</ol></div><div class="panel"><h2>Результаты</h2><ul>${m.results.map(r=>`<li>${esc(r)}</li>`).join('')}</ul></div>`};
+views.compare=(v,first)=>{const list=O.filter(o=>o.cat==='planet'||o.cat==='dwarf');let a=byId[first]&&list.includes(byId[first])?first:store.get('cmpA','earth'),b=store.get('cmpB','mars');if(!list.includes(byId[a]))a='earth';if(!list.includes(byId[b]))b='mars';if(a===b)b=a==='mars'?'earth':'mars';
+ const opts=s=>list.map(o=>`<option value="${o.id}" ${o.id===s?'selected':''}>${o.name}</option>`).join('');
+ v.innerHTML=head('Сравнение планет','Включая карликовые планеты')+`<div class="filters"><label>Первая<select id="ca">${opts(a)}</select></label><label>Вторая<select id="cb">${opts(b)}</select></label></div><button class="btn" id="swap">⇄ Поменять местами</button><div id="cmp"></div>`;
+ const upd=()=>{const A=byId[$('#ca').value],B=byId[$('#cb').value];store.set('cmpA',A.id);store.set('cmpB',B.id);const max=Math.max(A.d,B.d),n=x=>x.toLocaleString('ru-RU',{maximumFractionDigits:2});
+  const row=(t,k,f,bar)=>{const m=Math.max(Math.abs(A[k]||0),Math.abs(B[k]||0))||1;return`<div class="cmprow"><h3>${t}</h3>${[A,B].map(p=>`<div><span>${p.name}</span><b>${p[k]===undefined?'неизвестно / не указано':f(p[k])}</b>${bar&&p[k]!==undefined?`<i style="width:${Math.max(.7,Math.abs(p[k])/m*100)}%"></i>`:''}</div>`).join('')}</div>`};
+  $('#cmp').innerHTML=`<div class="sizes">${[A,B].map(p=>`<a href="#/obj/${p.id}"><canvas data-p="${p.id}" width="300" height="300" style="width:${Math.max(2,p.d/max*100)}%"></canvas><b>${p.name}</b></a>`).join('')}</div><p class="note">Диаметры двух шаров показаны в реальном соотношении${Math.min(A.d,B.d)/max<.06?' (меньший почти не виден)':''}.</p>`+
+  row('Диаметр','d',x=>n(x)+' км',1)+row('Масса (Земля = 1)','m',x=>(x/5.97e24).toLocaleString('ru-RU',{maximumSignificantDigits:3})+' × Земли',1)+row('Среднее расстояние от Солнца','au',x=>n(x)+' а. е.',1)+row('Гравитация','g',x=>n(x)+' м/с²',1)+row('Год','period',x=>x<1000?n(Math.round(x))+' суток':n(+(x/365.25).toFixed(1))+' лет',1)+row('Оборот вокруг оси','rot',x=>n(Math.abs(x))+' ч'+(x<0?' (обратный)':''),1)+row('Температура (характерная)','T',x=>(x>0?'+':'')+x+' °C')+row('Известные спутники','moons',x=>n(x),1);
+  $$('[data-p]',v).forEach(c=>{const o=byId[c.dataset.p],t=o.id==='earth'?(()=>{const q=mkCanvas(512,256);drawEarth(q,geoData,{});return q})():planetTexture(o,256);softSphere(c.getContext('2d'),150,150,150,t,M.ry(1.2),true)})};
+ $('#ca').onchange=upd;$('#cb').onchange=upd;$('#swap').onclick=()=>{const x=$('#ca').value;$('#ca').value=$('#cb').value;$('#cb').value=x;upd()};upd()};
+views.fav=v=>{const draw=()=>{const os=favs.map(f=>byId[f]).filter(Boolean),ms=favs.filter(f=>f.startsWith('m:')).map(f=>misById[f.slice(2)]).filter(Boolean);
+ v.innerHTML=head('Избранное','Сохраняется в этом браузере')+(os.length||ms.length?(os.length?grid(os):'')+(ms.length?`<h2>Миссии</h2><div class="list">${ms.map(m=>`<a class="row" href="#/mission/${m.id}"><b>${m.name}</b><small>${m.date}</small></a>`).join('')}</div>`:''):'<div class="panel"><p>Пока пусто. Нажмите ☆ на карточке объекта.</p><a class="btn primary" href="#/catalog">Открыть каталог</a></div>');lazy(v)};draw();
+ const h=e=>{if(e.target.closest('[data-fav]'))setTimeout(draw)};v.addEventListener('click',h);cleanup.push(()=>v.removeEventListener('click',h))};
+views.facts=v=>{const ws=O.filter(o=>o.g);
+ v.innerHTML=head('Интерактивные факты','Коснитесь вопроса, чтобы увидеть ответ')+`<div class="list">${FACTS.map(f=>`<details class="panel"><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</div>
+ <div class="panel"><h2>Сколько вы «весите» на других мирах</h2><label class="field">Ваш вес на Земле, кг<input id="kg" type="number" inputmode="decimal" min="1" max="500" value="70"></label><div id="wres" class="kv"></div><small class="muted">Показания пружинных весов; ускорение на условной поверхности (для газовых гигантов — на уровне 1 бар).</small></div>
+ <div class="panel"><h2>Сколько летит свет</h2><div class="kv">${[...PLANETS,byId.pluto].map(p=>{const s=p.au*499.0;return`<span>От Солнца: ${p.name}</span><b>${s<3600?Math.floor(s/60)+' мин '+Math.round(s%60)+' с':Math.floor(s/3600)+' ч '+Math.round(s%3600/60)+' мин'}</b>`}).join('')}</div><small class="muted">По среднему расстоянию.</small></div>`;
+ const up=()=>{const k=parseFloat($('#kg').value);$('#wres').innerHTML=k>0&&k<=500?ws.map(o=>`<span>${o.name}</span><b>${(k*o.g/9.81).toFixed(1).replace('.',',')} кгс</b>`).join(''):'<span>Введите число от 1 до 500</span>'};$('#kg').oninput=up;up()};
+views.more=v=>{v.innerHTML=head('Ещё')+`<div class="list">${[['#/search/','⌕ Поиск'],['#/missions','🚀 Космические миссии'],['#/compare','⚖ Сравнение планет'],['#/fav','★ Избранное'],['#/facts','💡 Интерактивные факты']].map(a=>`<a class="row" href="${a[0]}"><b>${a[1]}</b></a>`).join('')}<button class="row" data-act="random"><b>🎲 Случайный объект</b></button></div>
+ <h2>Настройки</h2><div class="list">${[['light','Светлая тема',cfg.theme==='light'],['eco','Экономный режим графики',cfg.eco],['motion','Анимации',cfg.motion],['simple','Упрощённая графика без WebGL',cfg.simple]].map(s=>`<button class="row sw" data-set="${s[0]}" aria-pressed="${s[2]}"><b>${s[1]}</b><span></span></button>`).join('')}<button class="row" data-act="full"><b>⛶ Полноэкранный режим</b></button><button class="row" id="wipe"><b>Очистить избранное</b><small>Сейчас: ${favs.length}</small></button></div>
+ <div class="panel"><h2>О данных</h2><p>Значения округлены; оценки помечены. Опорные источники: справочные материалы NASA / JPL. Числа спутников и статусы миссий меняются — проверяйте на science.nasa.gov. Текстуры и изображения созданы программно.</p></div>`;
+ $$('[data-set]',v).forEach(b=>b.onclick=()=>{const k=b.dataset.set;if(k==='light')cfg.theme=cfg.theme==='light'?'dark':'light';else cfg[k]=!cfg[k];if(k==='motion')mapState.speed=cfg.motion?5:0;if(k==='eco'){texCache.clear()}saveCfg();render()});
+ $('#wipe').onclick=()=>{if(!favs.length)return toast('Избранное уже пусто');if(confirm('Удалить всё избранное?')){favs=[];store.set('favs',favs);render();toast('Избранное очищено')}}};
+views.missing=v=>{v.innerHTML=head('Страница не найдена')+'<a class="btn primary" href="#/home">На главную</a>'};
+function render(){const parts=location.hash.replace(/^#\/?/,'').split('/'),name=parts[0]||'home';cleanup.forEach(f=>f());cleanup=[];ticker=null;queue.length=0;if(io)io.disconnect();
+ route0=name;const old=$('#view'),v=old.cloneNode(false);old.replaceWith(v);
+ try{(views[name]||views.missing)(v,parts.slice(1).join('/'))}catch(e){console.error(e);v.innerHTML=head('Что-то пошло не так')+'<p>Раздел не удалось отобразить. Попробуйте включить упрощённую графику в настройках.</p><a class="btn" href="#/more">Настройки</a>'}
+ bindSearch(v);lazy(v);const nav={home:'home',map:'map',catalog:'catalog',obj:'catalog',earth:'earth'}[name]||'more';$$('#nav a,#toplinks a').forEach(a=>{const on=a.dataset.n===nav;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ const h=$('h1',v);document.title=(name==='home'||!h?'':h.textContent+' — ')+'COSMOS EXPLORER';bg.draw(0);scrollTo(0,0)}
+document.addEventListener('click',e=>{const f=e.target.closest('[data-fav]');if(f){e.preventDefault();toggleFav(f.dataset.fav);return}const a=e.target.closest('[data-act]');if(a){if(a.dataset.act==='random')randomObject();if(a.dataset.act==='full')fullscreen();if(a.dataset.act==='theme'){cfg.theme=cfg.theme==='dark'?'light':'dark';saveCfg();if(route0==='more')render()}}});
+let rs;addEventListener('resize',()=>{clearTimeout(rs);rs=setTimeout(()=>{if(Math.abs(bg.c.width/bg.d-innerWidth)>2||Math.abs(bg.c.height/bg.d-innerHeight)>120)bg.build()},200)});
+addEventListener('hashchange',render);applyCfg();render();requestAnimationFrame(loop);
+
+</script>
+</body>
+</html>
